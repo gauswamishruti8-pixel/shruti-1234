@@ -1,62 +1,92 @@
+/* VEGETABLE RECIPES */
+
 const recipes = {
     tomato: {
         name: "Tomato Curry",
-        ingredients: "Tomato, Onion, Oil, Salt, Spices",
+        ingredients: "Tomato, Onion, Oil, Salt, Turmeric, Chilli Powder",
         time: "20 Minutes",
-        steps: "Chop tomatoes and onions. Heat oil, add spices and cook until soft."
+        steps: "Wash and chop tomatoes and onions. Heat oil in a pan. Add cumin, onion and spices. Add tomatoes and cook until soft. Serve hot with roti."
     },
 
     potato: {
         name: "Potato Sabzi",
         ingredients: "Potato, Oil, Salt, Turmeric, Chilli",
         time: "25 Minutes",
-        steps: "Cut potatoes. Heat oil, add spices and cook until soft."
+        steps: "Peel and cut potatoes. Heat oil, add cumin and spices. Add potatoes and cook until soft. Garnish with coriander."
     },
 
     onion: {
         name: "Onion Masala",
         ingredients: "Onion, Tomato, Oil, Salt, Spices",
         time: "15 Minutes",
-        steps: "Cook onions with oil and spices. Add tomatoes and cook well."
+        steps: "Slice onions. Heat oil and cook onions until soft. Add tomatoes and spices. Cook well and serve."
     },
 
     carrot: {
         name: "Carrot Sabzi",
         ingredients: "Carrot, Oil, Salt, Cumin",
         time: "20 Minutes",
-        steps: "Cut carrots, add cumin and cook until soft."
+        steps: "Wash and chop carrots. Heat oil, add cumin and carrots. Add salt and cook until soft."
     },
 
     spinach: {
         name: "Palak Sabzi",
         ingredients: "Spinach, Garlic, Oil, Salt",
         time: "20 Minutes",
-        steps: "Wash spinach, chop it and cook with garlic and salt."
+        steps: "Wash and chop spinach. Heat oil, add garlic and spinach. Add salt and cook until soft."
     },
 
     capsicum: {
         name: "Capsicum Sabzi",
         ingredients: "Capsicum, Onion, Oil, Salt, Spices",
         time: "20 Minutes",
-        steps: "Cut capsicum and onion. Cook with spices until soft."
+        steps: "Cut capsicum and onion. Heat oil, add spices, onion and capsicum. Cook until soft."
     },
 
     cabbage: {
         name: "Cabbage Sabzi",
         ingredients: "Cabbage, Onion, Oil, Salt, Turmeric",
         time: "20 Minutes",
-        steps: "Chop cabbage and cook with onion and spices."
+        steps: "Chop cabbage and onion. Heat oil, add spices and vegetables. Cook until soft."
     },
 
     cauliflower: {
         name: "Cauliflower Sabzi",
         ingredients: "Cauliflower, Potato, Oil, Salt, Spices",
         time: "25 Minutes",
-        steps: "Cut cauliflower and potato. Cook with spices until soft."
+        steps: "Cut cauliflower and potato. Heat oil, add spices and vegetables. Cover and cook until soft."
+    },
+
+    cucumber: {
+        name: "Cucumber Salad",
+        ingredients: "Cucumber, Lemon, Salt, Black Pepper",
+        time: "10 Minutes",
+        steps: "Wash and slice cucumber. Add lemon juice, salt and black pepper. Mix and serve fresh."
+    },
+
+    peas: {
+        name: "Green Peas Masala",
+        ingredients: "Green Peas, Onion, Tomato, Oil, Spices",
+        time: "20 Minutes",
+        steps: "Heat oil and cook onion and tomato. Add peas and spices. Add a little water and cook until peas are soft."
+    },
+
+    brinjal: {
+        name: "Brinjal Sabzi",
+        ingredients: "Brinjal, Onion, Oil, Salt, Spices",
+        time: "25 Minutes",
+        steps: "Wash and cut brinjal. Heat oil, add onion and spices. Add brinjal and cook until soft."
+    },
+
+    broccoli: {
+        name: "Broccoli Sabzi",
+        ingredients: "Broccoli, Garlic, Oil, Salt, Pepper",
+        time: "15 Minutes",
+        steps: "Wash and cut broccoli. Heat oil, add garlic and broccoli. Add salt and pepper and cook until tender."
     }
 };
 
-// PAGE CHANGE
+/* PAGE CHANGE */
 
 function showPage(pageId) {
     document.getElementById("loginPage").classList.add("hidden");
@@ -66,7 +96,7 @@ function showPage(pageId) {
     document.getElementById(pageId).classList.remove("hidden");
 }
 
-// SIGN UP
+/* SIGN UP */
 
 document.getElementById("signupForm").addEventListener("submit", function(e) {
     e.preventDefault();
@@ -91,7 +121,7 @@ document.getElementById("signupForm").addEventListener("submit", function(e) {
     showPage("loginPage");
 });
 
-// SIGN IN
+/* SIGN IN */
 
 document.getElementById("loginForm").addEventListener("submit", function(e) {
     e.preventDefault();
@@ -111,145 +141,239 @@ document.getElementById("loginForm").addEventListener("submit", function(e) {
     }
 });
 
-// LOGOUT
+/* LOGOUT */
 
 function logout() {
     showPage("loginPage");
     alert("You have logged out successfully!");
 }
 
-// MULTIPLE IMAGE UPLOAD
+/* MULTIPLE PHOTO UPLOAD */
 
 const imageInput = document.getElementById("vegetableImage");
 const previewContainer = document.getElementById("previewContainer");
+const photoCount = document.getElementById("photoCount");
+
+let uploadedPhotos = [];
+let photoURLs = [];
 
 imageInput.addEventListener("change", function() {
 
-    const files = Array.from(this.files);
+    const newFiles = Array.from(this.files);
 
+    const validFiles = newFiles.filter(file =>
+        file.type.startsWith("image/")
+    );
+
+    if (validFiles.length !== newFiles.length) {
+        alert("Only image files are allowed!");
+    }
+
+    if (validFiles.length === 0) return;
+
+    uploadedPhotos = uploadedPhotos.concat(validFiles);
+
+    // Clear current file input so the same photo
+    // can also be selected again if required.
+    this.value = "";
+
+    renderPreviews();
+
+    document.getElementById("recipeResult").innerHTML = "";
+});
+
+/* SHOW PHOTO PREVIEWS */
+
+function renderPreviews() {
+
+    previewContainer.innerHTML = "";
+
+    photoURLs.forEach(url => URL.revokeObjectURL(url));
+    photoURLs = [];
+
+    photoCount.innerText =
+        uploadedPhotos.length + " photos selected";
+
+    uploadedPhotos.forEach((file, index) => {
+
+        const url = URL.createObjectURL(file);
+        photoURLs.push(url);
+
+        const item = document.createElement("div");
+        item.className = "preview-item";
+
+        const img = document.createElement("img");
+        img.src = url;
+        img.alt = "Uploaded vegetable";
+
+        const name = document.createElement("p");
+        name.textContent = file.name;
+
+        const label = document.createElement("p");
+        label.textContent = "Select Vegetable:";
+
+        const select = document.createElement("select");
+        select.className = "vegetable-select";
+        select.dataset.index = index;
+
+        const defaultOption = document.createElement("option");
+        defaultOption.value = "";
+        defaultOption.textContent = "Choose Vegetable";
+        select.appendChild(defaultOption);
+
+        Object.keys(recipes).forEach(key => {
+            const option = document.createElement("option");
+            option.value = key;
+            option.textContent = recipes[key].name;
+            select.appendChild(option);
+        });
+
+        // Try to guess the vegetable from its filename.
+        const fileName = file.name.toLowerCase();
+
+        for (let key of Object.keys(recipes)) {
+            if (fileName.includes(key)) {
+                select.value = key;
+                break;
+            }
+        }
+
+        item.appendChild(img);
+        item.appendChild(name);
+        item.appendChild(label);
+        item.appendChild(select);
+
+        previewContainer.appendChild(item);
+    });
+}
+
+/* CANCEL ALL PHOTOS */
+
+function cancelPhotos() {
+
+    if (uploadedPhotos.length === 0) {
+        alert("No photos to cancel!");
+        return;
+    }
+
+    uploadedPhotos = [];
+
+    photoURLs.forEach(url => URL.revokeObjectURL(url));
+    photoURLs = [];
+
+    imageInput.value = "";
     previewContainer.innerHTML = "";
     document.getElementById("recipeResult").innerHTML = "";
 
-    if (files.length > 8) {
-        alert("Please select maximum 8 photos only!");
-        this.value = "";
-        return;
-    }
+    photoCount.innerText = "No photos selected";
 
-    if (files.some(file => !file.type.startsWith("image/"))) {
-        alert("Please select image files only!");
-        this.value = "";
-        return;
-    }
+    alert("All uploaded photos cancelled!");
+}
 
-    files.forEach(file => {
-
-        const reader = new FileReader();
-
-        reader.onload = function(e) {
-
-            const item = document.createElement("div");
-            item.className = "preview-item";
-
-            const img = document.createElement("img");
-            img.src = e.target.result;
-            img.alt = "Vegetable preview";
-
-            const name = document.createElement("p");
-            name.textContent = file.name;
-
-            item.appendChild(img);
-            item.appendChild(name);
-
-            previewContainer.appendChild(item);
-        };
-
-        reader.readAsDataURL(file);
-
-    });
-
-});
-
-// FIND RECIPE FROM MULTIPLE PHOTOS
+/* FIND RECIPES */
 
 function findRecipe() {
 
-    const files = Array.from(imageInput.files);
-
-    const result = document.getElementById("recipeResult");
-
-    if (files.length === 0) {
+    if (uploadedPhotos.length === 0) {
         alert("Please upload vegetable photos first!");
         return;
     }
 
-    result.innerHTML = "";
+    const selects = document.querySelectorAll(".vegetable-select");
 
-    let found = [];
+    const result = document.getElementById("recipeResult");
 
-    files.forEach(file => {
+    const missing = Array.from(selects).some(select => !select.value);
 
-        const fileName = file.name.toLowerCase();
-
-        for (let vegetable in recipes) {
-
-            if (fileName.includes(vegetable)) {
-
-                found.push({
-                    ...recipes[vegetable],
-                    imageName: file.name
-                });
-
-            }
-
-        }
-
-    });
-
-    if (found.length === 0) {
-
-        result.innerHTML = `
-            <div class="result-card">
-                <h2>Photos Uploaded Successfully!</h2>
-                <p>You uploaded ${files.length} photos.</p>
-                <p>For this demo, rename your images using vegetable names such as tomato.jpg, potato.jpg, onion.jpg, carrot.jpg, spinach.jpg, capsicum.jpg, cabbage.jpg or cauliflower.jpg.</p>
-                <p>Automatic recognition of vegetables from image content requires an AI image recognition service.</p>
-            </div>
-        `;
-
+    if (missing) {
+        alert("Please select a vegetable for every uploaded photo!");
         return;
     }
 
-    found.forEach(recipe => {
+    result.innerHTML = "<h2 class='recipe-heading'>Your Vegetable Recipes</h2>";
 
-        result.innerHTML += `
-            <div class="result-card">
-                <h2>${recipe.name}</h2>
-                <p><b>Uploaded Photo:</b> ${recipe.imageName}</p>
-                <p><b>Ingredients:</b> ${recipe.ingredients}</p>
-                <p><b>Cooking Time:</b> ${recipe.time}</p>
-                <p><b>Preparation:</b> ${recipe.steps}</p>
-            </div>
-        `;
+    uploadedPhotos.forEach((file, index) => {
+
+        const select = document.querySelector(
+            `.vegetable-select[data-index="${index}"]`
+        );
+
+        const vegetable = select.value;
+        const recipe = recipes[vegetable];
+
+        const url = photoURLs[index];
+
+        const card = document.createElement("div");
+        card.className = "result-card";
+
+        const heading = document.createElement("h2");
+        heading.textContent = recipe.name;
+
+        const img = document.createElement("img");
+        img.src = url;
+        img.className = "recipe-photo";
+        img.alt = recipe.name;
+
+        const fileText = document.createElement("p");
+        fileText.textContent = "Uploaded Photo: " + file.name;
+
+        const ingredients = document.createElement("p");
+        ingredients.textContent = "Ingredients: " + recipe.ingredients;
+
+        const time = document.createElement("p");
+        time.textContent = "Cooking Time: " + recipe.time;
+
+        const viewButton = document.createElement("button");
+        viewButton.className = "view-btn";
+        viewButton.textContent = "View Recipe";
+
+        const details = document.createElement("div");
+        details.className = "recipe-details hidden";
+
+        const preparation = document.createElement("p");
+        preparation.textContent = "Preparation: " + recipe.steps;
+
+        details.appendChild(preparation);
+
+        viewButton.addEventListener("click", function() {
+
+            details.classList.toggle("hidden");
+
+            viewButton.textContent =
+                details.classList.contains("hidden")
+                ? "View Recipe"
+                : "Hide Recipe";
+        });
+
+        card.appendChild(heading);
+        card.appendChild(img);
+        card.appendChild(fileText);
+        card.appendChild(ingredients);
+        card.appendChild(time);
+        card.appendChild(viewButton);
+        card.appendChild(details);
+
+        result.appendChild(card);
 
     });
 
+    result.scrollIntoView({ behavior: "smooth" });
 }
 
-// POPULAR RECIPES
+/* POPULAR RECIPES */
 
 const popularRecipes = {
 
     salad: [
         "Vegetable Salad",
         "Cucumber, Tomato, Carrot, Lemon",
-        "Cut vegetables, mix with lemon juice and salt."
+        "Cut all vegetables, mix with lemon juice and salt."
     ],
 
     soup: [
         "Vegetable Soup",
         "Carrot, Tomato, Onion, Water, Salt",
-        "Boil vegetables, add seasoning and cook."
+        "Boil vegetables, add seasoning and cook until soft."
     ],
 
     bowl: [
@@ -266,26 +390,26 @@ const popularRecipes = {
 
     potato: [
         "Potato Sabzi",
-        "Potato, Oil, Salt, Turmeric, Chilli",
+        "Potato, Oil, Salt, Turmeric",
         "Cook potatoes with spices until soft."
     ],
 
     fresh: [
         "Fresh Salad",
         "Cucumber, Tomato, Carrot, Lemon",
-        "Chop all vegetables and mix with lemon and salt."
+        "Chop vegetables and mix with lemon and salt."
     ],
 
     carrot: [
-        "Carrot Recipe",
+        "Carrot Sabzi",
         "Carrot, Cumin, Oil, Salt",
-        "Cook chopped carrots with cumin and spices."
+        "Cook carrots with cumin and spices."
     ],
 
     spinach: [
-        "Spinach Recipe",
+        "Palak Sabzi",
         "Spinach, Garlic, Oil, Salt",
-        "Wash and chop spinach. Cook with garlic and salt."
+        "Cook spinach with garlic and salt."
     ]
 
 };
@@ -302,9 +426,11 @@ function showPopularRecipe(type) {
         </div>
     `;
 
+    document.getElementById("popularResult")
+        .scrollIntoView({ behavior: "smooth" });
 }
 
-// CONTACT
+/* CONTACT */
 
 document.getElementById("contactForm").addEventListener("submit", function(e) {
 
@@ -314,5 +440,4 @@ document.getElementById("contactForm").addEventListener("submit", function(e) {
         "Thank you! Your message has been submitted successfully.";
 
     this.reset();
-
 });
