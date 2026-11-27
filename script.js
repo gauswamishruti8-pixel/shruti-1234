@@ -1,9 +1,12 @@
+// VEGETABLE RECIPES
+
 const recipes = {
+
     tomato: {
         name: "Tomato Curry",
         ingredients: "Tomato, Onion, Oil, Salt, Spices",
         time: "20 Minutes",
-        steps: "Chop tomatoes and onions. Heat oil, add spices, add vegetables and cook until soft."
+        steps: "Chop tomatoes and onions. Heat oil, add spices and cook until soft."
     },
 
     potato: {
@@ -22,7 +25,7 @@ const recipes = {
 
     carrot: {
         name: "Carrot Sabzi",
-          ingredients: "Carrot, Oil, Salt, Cumin",
+        ingredients: "Carrot, Oil, Salt, Cumin",
         time: "20 Minutes",
         steps: "Cut carrots, heat oil, add cumin and carrots. Cook until soft."
     },
@@ -35,7 +38,11 @@ const recipes = {
     }
 };
 
+
+// SHOW PAGE
+
 function showPage(pageId) {
+
     document.getElementById("loginPage").classList.add("hidden");
     document.getElementById("signupPage").classList.add("hidden");
     document.getElementById("mainWebsite").classList.add("hidden");
@@ -43,8 +50,11 @@ function showPage(pageId) {
     document.getElementById(pageId).classList.remove("hidden");
 }
 
+
 // SIGN UP
+
 document.getElementById("signupForm").addEventListener("submit", function(e) {
+
     e.preventDefault();
 
     const name = document.getElementById("signupName").value;
@@ -52,7 +62,7 @@ document.getElementById("signupForm").addEventListener("submit", function(e) {
     const password = document.getElementById("signupPassword").value;
     const confirm = document.getElementById("confirmPassword").value;
 
-    if(password !== confirm) {
+    if (password !== confirm) {
         alert("Passwords do not match!");
         return;
     }
@@ -62,12 +72,18 @@ document.getElementById("signupForm").addEventListener("submit", function(e) {
     localStorage.setItem("smartRecipeUser", JSON.stringify(user));
 
     alert("Account Created Successfully!");
+
     this.reset();
+
     showPage("loginPage");
+
 });
 
+
 // SIGN IN
+
 document.getElementById("loginForm").addEventListener("submit", function(e) {
+
     e.preventDefault();
 
     const email = document.getElementById("loginEmail").value;
@@ -75,114 +91,266 @@ document.getElementById("loginForm").addEventListener("submit", function(e) {
 
     const user = JSON.parse(localStorage.getItem("smartRecipeUser"));
 
-    if(user && user.email === email && user.password === password) {
+    if (user && user.email === email && user.password === password) {
+
         alert("Login Successful! Welcome " + user.name);
+
         showPage("mainWebsite");
+
         document.getElementById("loginForm").reset();
+
     } else {
+
         alert("Invalid Email or Password. Please Sign Up first.");
+
     }
+
 });
 
+
 // LOGOUT
+
 function logout() {
+
     showPage("loginPage");
+
     alert("You have logged out successfully!");
+
 }
 
-// IMAGE PREVIEW
+
+// MULTIPLE IMAGE UPLOAD
+
 const imageInput = document.getElementById("vegetableImage");
 
-imageInput.addEventListener("change", function() {
-    const file = this.files[0];
+let uploadedImages = [];
 
-    if(file) {
-        if(!file.type.startsWith("image/")) {
-            alert("Please select an image file.");
+imageInput.addEventListener("change", function() {
+
+    const files = Array.from(this.files);
+
+    files.forEach(file => {
+
+        if (!file.type.startsWith("image/")) {
+
+            alert("Please select only image files.");
+
             return;
+
         }
+
+        uploadedImages.push(file);
+
+    });
+
+    imageInput.value = "";
+
+    showPreviews();
+
+});
+
+
+// SHOW IMAGE PREVIEW
+
+function showPreviews() {
+
+    const container = document.getElementById("previewContainer");
+
+    container.innerHTML = "";
+
+    uploadedImages.forEach((file, index) => {
 
         const reader = new FileReader();
 
         reader.onload = function(e) {
-            const preview = document.getElementById("preview");
-            preview.src = e.target.result;
-            preview.classList.remove("hidden");
+
+            const div = document.createElement("div");
+
+            div.className = "preview-item";
+
+            const img = document.createElement("img");
+
+            img.src = e.target.result;
+
+            const btn = document.createElement("button");
+
+            btn.type = "button";
+
+            btn.innerText = "✖ Remove";
+
+            btn.onclick = function() {
+
+                uploadedImages.splice(index, 1);
+
+                document.getElementById("recipeResult").innerHTML = "";
+
+                showPreviews();
+
+            };
+
+            div.appendChild(img);
+
+            div.appendChild(btn);
+
+            container.appendChild(div);
+
         };
 
         reader.readAsDataURL(file);
-    }
-});
+
+    });
+
+}
+
+
+// CANCEL ALL IMAGES
+
+function cancelImages() {
+
+    uploadedImages = [];
+
+    document.getElementById("previewContainer").innerHTML = "";
+
+    document.getElementById("recipeResult").innerHTML = "";
+
+    imageInput.value = "";
+
+}
+
 
 // FIND RECIPE
+
 function findRecipe() {
-    const file = imageInput.files[0];
 
-    if(!file) {
-        alert("Please upload a vegetable image first!");
-        return;
-    }
-
-    const fileName = file.name.toLowerCase();
     const result = document.getElementById("recipeResult");
+
+    if (uploadedImages.length === 0) {
+
+        alert("Please upload vegetable images first!");
+
+        return;
+
+    }
 
     let found = [];
 
-    for(let vegetable in recipes) {
-        if(fileName.includes(vegetable)) {
-              found.push(recipes[vegetable]);
-        }
-    }
+    uploadedImages.forEach(file => {
 
-    if(found.length === 0) {
+        const fileName = file.name.toLowerCase();
+
+        for (let vegetable in recipes) {
+
+            if (fileName.includes(vegetable)) {
+
+                if (!found.includes(recipes[vegetable])) {
+
+                    found.push(recipes[vegetable]);
+
+                }
+
+            }
+
+        }
+
+    });
+
+
+    if (found.length === 0) {
+
         result.innerHTML = `
         <div class="result-card">
-            <h2>Recipe Suggestions</h2>
-            <p>Image uploaded successfully!</p>
-            <p>Demo version: rename the image using a vegetable name
-            like tomato.jpg, potato.jpg, onion.jpg, carrot.jpg or spinach.jpg
-            to see its sample recipe.</p>
-            <p>Automatic vegetable recognition requires an AI image recognition service.</p>
+            <h2>Images Uploaded Successfully!</h2>
+            <p>${uploadedImages.length} images selected.</p>
+            <p>Demo version: Rename images using vegetable names like
+            tomato.jpg, potato.jpg, onion.jpg, carrot.jpg or spinach.jpg.</p>
+            <p>Automatic vegetable recognition requires an AI service.</p>
         </div>`;
+
         return;
+
     }
 
+
     result.innerHTML = found.map(recipe => `
+
         <div class="result-card">
+
             <h2>${recipe.name}</h2>
+
             <p><b>Ingredients:</b> ${recipe.ingredients}</p>
+
             <p><b>Cooking Time:</b> ${recipe.time}</p>
+
             <p><b>Preparation:</b> ${recipe.steps}</p>
+
         </div>
+
     `).join("");
+
 }
 
+
 // POPULAR RECIPES
+
 const popularRecipes = {
-    salad: ["Vegetable Salad", "Cucumber, Tomato, Carrot, Lemon", "Cut all vegetables, mix with lemon juice and salt."],
-    soup: ["Vegetable Soup", "Carrot, Tomato, Onion, Water, Salt", "Boil vegetables, add seasoning and cook until soft."],
-    bowl: ["Healthy Bowl", "Mixed vegetables, Rice, Lemon", "Cook vegetables and serve with rice."],
-    pasta: ["Vegetable Pasta", "Pasta, Tomato, Onion, Capsicum", "Boil pasta, prepare vegetable sauce and mix."]
+
+    salad: [
+        "Vegetable Salad",
+        "Cucumber, Tomato, Carrot, Lemon",
+        "Cut all vegetables, mix with lemon juice and salt."
+    ],
+
+    soup: [
+        "Vegetable Soup",
+        "Carrot, Tomato, Onion, Water, Salt",
+        "Boil vegetables, add seasoning and cook until soft."
+    ],
+
+    bowl: [
+        "Healthy Bowl",
+        "Mixed vegetables, Rice, Lemon",
+        "Cook vegetables and serve with rice."
+    ],
+
+    pasta: [
+        "Vegetable Pasta",
+        "Pasta, Tomato, Onion, Capsicum",
+        "Boil pasta, prepare vegetable sauce and mix."
+    ]
+
 };
 
+
 function showPopularRecipe(type) {
+
     const recipe = popularRecipes[type];
 
     document.getElementById("popularResult").innerHTML = `
+
         <div class="result-card">
+
             <h2>${recipe[0]}</h2>
+
             <p><b>Ingredients:</b> ${recipe[1]}</p>
+
             <p><b>Preparation:</b> ${recipe[2]}</p>
+
         </div>
+
     `;
+
 }
 
-// CONTACT
+
+// CONTACT FORM
+
 document.getElementById("contactForm").addEventListener("submit", function(e) {
+
     e.preventDefault();
 
     document.getElementById("contactMessage").innerText =
-    "Thank you! Your message has been submitted successfully.";
+        "Thank you! Your message has been submitted successfully.";
 
     this.reset();
+
 });
