@@ -8,75 +8,72 @@
 </head>
 <body>
 
-<!-- LOGIN PAGE -->
-<section id="loginPage" class="auth-page login-screen">
+<!-- NEW GREEN LOGIN PAGE -->
+<section id="loginPage" class="auth-page">
 
-    <div class="theme-label">🌿 Green Theme (Fresh & Light)</div>
+    <div class="login-tagline">
+        <h2>Healthy<br>Recipes<br>Happy Life</h2>
+        <p>Fresh Food • Healthy Living</p>
+    </div>
 
-    <div class="login-layout">
+    <div class="auth-box">
 
-        <div class="login-left">
-            <h1>Healthy<br>Recipes<br>Happy Life</h1>
-            <div class="heart">♡</div>
-            <p>Fresh Food • Healthy Mood</p>
+        <div class="login-logo">👨‍🍳</div>
+
+        <h1>Smart Recipe</h1>
+
+        <p class="login-subtitle">
+            Cook Smart • Eat Healthy • Live Happy
+        </p>
+
+        <div class="green-line"></div>
+
+        <form id="loginForm">
+
+            <div class="login-input">
+                <span>✉️</span>
+                <input type="email" id="loginEmail"
+                placeholder="Enter Email" required>
+            </div>
+
+            <div class="login-input">
+                <span>🔒</span>
+                <input type="password" id="loginPassword"
+                placeholder="Enter Password" required>
+            </div>
+
+            <button type="submit" class="green-login-btn">
+                ➜ Sign In
+            </button>
+
+        </form>
+
+        <div class="or-line">
+            <span></span>
+            <p>or</p>
+            <span></span>
         </div>
 
-        <div class="auth-box login-box">
-
-            <div class="chef-logo">👨‍🍳</div>
-            <h1>Smart Recipe</h1>
-            <p class="tagline">Cook Smart • Eat Healthy • Live Happy</p>
-
-            <div class="title-line"></div>
-
-            <form id="loginForm">
-
-                <div class="input-group">
-                    <span>✉</span>
-                    <input type="email" id="loginEmail"
-                    placeholder="Enter Email" required>
-                </div>
-
-                <div class="input-group">
-                    <span>🔒</span>
-                    <input type="password" id="loginPassword"
-                    placeholder="Enter Password" required>
-                </div>
-
-                <button type="submit" class="login-btn">
-                    ➜ Sign In
-                </button>
-
-            </form>
-
-            <div class="or-line"><span>OR</span></div>
-
-            <p class="create-text">
-                <a href="#" onclick="showPage('signupPage'); return false;">
-                    Create Account
-                </a>
-            </p>
-
-        </div>
-
-        <div class="login-right">
-            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500" alt="Healthy Salad">
-
-            <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=500" alt="Healthy Food">
-
-            <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?w=500" alt="Vegetable Dish">
-        </div>
+        <a href="#" class="create-account"
+        onclick="showPage('signupPage')">
+            Create Account
+        </a>
 
     </div>
+
+    <div class="food-decoration">
+        <div>🥗</div>
+        <div>🍝</div>
+        <div>🍲</div>
+    </div>
+
 </section>
 
 
 <!-- SIGNUP PAGE -->
-<section id="signupPage" class="auth-page signup-screen hidden">
+<section id="signupPage" class="auth-page hidden">
 
-    <div class="auth-box signup-box">
-
-        <div class="chef-logo">👨‍🍳</div>
+    <div class="auth-box">
         <h1>Create Account</h1>
         <p>Join Smart Recipe Today!</p>
 
@@ -89,24 +86,23 @@
             placeholder="Email Address" required>
 
             <input type="password" id="signupPassword"
-            placeholder="Create Password" required minlength="6">
+            placeholder="Create Password"
+            required minlength="6">
 
             <input type="password" id="confirmPassword"
             placeholder="Confirm Password" required>
 
-            <button type="submit" class="login-btn">
-                Create Account
-            </button>
+            <button type="submit">Sign Up</button>
 
         </form>
 
         <p>Already have an account?
-            <a href="#" onclick="showPage('loginPage'); return false;">
+            <a href="#" onclick="showPage('loginPage')">
                 Sign In
             </a>
         </p>
-
     </div>
+
 </section>
 
 
@@ -114,6 +110,7 @@
 <div id="mainWebsite" class="hidden">
 
 <header>
+
     <div class="logo">🥗 Smart Recipe</div>
 
     <nav>
@@ -124,29 +121,44 @@
         <a href="#contact">Contact</a>
         <button onclick="logout()">Logout</button>
     </nav>
+
 </header>
 
 
 <!-- HOME -->
 <section id="home" class="hero">
+
     <div class="hero-content">
+
         <h1>Welcome to Smart Recipe</h1>
+
         <h2>Discover Delicious Recipes From Your Vegetables!</h2>
-        <p>Upload your vegetable photos and discover delicious food you can prepare.</p>
-        <a href="#scanner" class="main-btn">Explore Recipes</a>
+
+        <p>
+            Upload your vegetable photos and discover
+            delicious food you can prepare.
+        </p>
+
+        <a href="#scanner" class="main-btn">
+            Explore Recipes
+        </a>
+
     </div>
+
 </section>
 
 
-<!-- VEGETABLE SCANNER -->
+<!-- SCANNER -->
 <section id="scanner" class="scanner">
 
     <h1>Vegetable Recipe Scanner</h1>
+
     <p>Upload multiple vegetable photos and get separate recipes.</p>
 
     <div class="upload-box">
 
-        <input type="file" id="vegetableImage" accept="image/*" multiple>
+        <input type="file" id="vegetableImage"
+        accept="image/*" multiple>
 
         <p class="upload-note">
             Select as many photos as your device can handle.
@@ -157,8 +169,12 @@
         <div id="previewContainer" class="preview-grid"></div>
 
         <div class="upload-buttons">
+
             <button onclick="findRecipe()">Find Recipe</button>
-            <button class="cancel-btn" onclick="cancelPhotos()">Cancel Photos</button>
+
+            <button class="cancel-btn"
+            onclick="cancelPhotos()">Cancel Photos</button>
+
         </div>
 
     </div>
@@ -172,6 +188,7 @@
 <section id="popular" class="popular">
 
     <h1>Popular Recipes</h1>
+
     <p>Explore delicious vegetarian recipes.</p>
 
     <div class="recipe-grid">
@@ -260,6 +277,7 @@
         </div>
 
     </div>
+
 </section>
 
 
@@ -267,12 +285,15 @@
 <section id="contact" class="contact">
 
     <h1>Contact Us</h1>
+
     <p>Have any questions? Contact us.</p>
 
     <form id="contactForm">
 
         <input type="text" placeholder="Your Name" required>
+
         <input type="email" placeholder="Your Email" required>
+
         <textarea placeholder="Your Message" required></textarea>
 
         <button type="submit">Submit</button>
@@ -286,9 +307,13 @@
 
 <!-- FOOTER -->
 <footer>
+
     <h2>🥗 Smart Recipe</h2>
+
     <p>Make Cooking Easy and Enjoyable!</p>
+
     <p>© 2026 Smart Recipe. All Rights Reserved.</p>
+
 </footer>
 
 </div>
