@@ -5,7 +5,7 @@ const recipes = {
         name: "Tomato Curry",
         ingredients: "Tomato, Onion, Oil, Salt, Turmeric, Chilli Powder",
         time: "20 Minutes",
-        steps: "Wash and chop tomatoes and onions. Heat oil in a pan. Add cumin, onion and spices. Add tomatoes and cook until soft. Serve hot with roti."
+        steps: "Wash and chop tomatoes and onions. Heat oil. Add cumin, onion and spices. Add tomatoes and cook until soft. Serve hot."
     },
 
     potato: {
@@ -68,7 +68,7 @@ const recipes = {
         name: "Green Peas Masala",
         ingredients: "Green Peas, Onion, Tomato, Oil, Spices",
         time: "20 Minutes",
-        steps: "Heat oil and cook onion and tomato. Add peas and spices. Add a little water and cook until peas are soft."
+        steps: "Heat oil and cook onion and tomato. Add peas and spices. Add water and cook until peas are soft."
     },
 
     brinjal: {
@@ -83,6 +83,82 @@ const recipes = {
         ingredients: "Broccoli, Garlic, Oil, Salt, Pepper",
         time: "15 Minutes",
         steps: "Wash and cut broccoli. Heat oil, add garlic and broccoli. Add salt and pepper and cook until tender."
+    }
+};
+
+
+/* POPULAR RECIPES - 10 DISHES */
+
+const popularRecipes = {
+
+    paneer: {
+        name: "Paneer Tikka",
+        ingredients: "Paneer, Capsicum, Onion, Curd, Turmeric, Chilli Powder, Garam Masala, Lemon",
+        time: "20 Minutes",
+        steps: "Cut paneer and vegetables into cubes. Mix curd with spices and lemon. Coat paneer and vegetables. Cook in a pan until golden."
+    },
+
+    mixveg: {
+        name: "Mix Veg Curry",
+        ingredients: "Carrot, Potato, Peas, Capsicum, Onion, Tomato, Turmeric, Garam Masala",
+        time: "30 Minutes",
+        steps: "Wash and chop all vegetables. Heat oil and add cumin, onion and tomato. Add vegetables and spices. Add water and cook until soft."
+    },
+
+    paratha: {
+        name: "Aloo Paratha",
+        ingredients: "Wheat Flour, Potato, Green Chilli, Coriander, Salt, Cumin",
+        time: "15 Minutes",
+        steps: "Boil and mash potatoes. Add spices and coriander. Fill the mixture inside wheat dough. Roll and cook on a hot pan."
+    },
+
+    pulao: {
+        name: "Veg Pulao",
+        ingredients: "Rice, Carrot, Peas, Beans, Onion, Cumin, Garam Masala",
+        time: "25 Minutes",
+        steps: "Wash rice. Heat oil and add cumin and onion. Add chopped vegetables and spices. Add rice and water. Cook until rice is ready."
+    },
+
+    tomatosoup: {
+        name: "Tomato Soup",
+        ingredients: "Tomato, Onion, Garlic, Black Pepper, Salt, Butter",
+        time: "20 Minutes",
+        steps: "Boil tomatoes and onion until soft. Blend and strain. Heat butter, add garlic and blended mixture. Add salt and pepper and cook."
+    },
+
+    palak: {
+        name: "Palak Paneer",
+        ingredients: "Spinach, Paneer, Onion, Tomato, Garlic, Cumin, Cream",
+        time: "25 Minutes",
+        steps: "Wash and boil spinach. Blend into a smooth paste. Prepare onion and tomato masala. Add spinach and paneer cubes. Cook for a few minutes."
+    },
+
+    sandwich: {
+        name: "Veg Sandwich",
+        ingredients: "Bread, Cucumber, Tomato, Onion, Capsicum, Butter, Green Chutney",
+        time: "15 Minutes",
+        steps: "Spread butter and green chutney on bread. Add chopped vegetables. Cover with another bread slice and toast until crispy."
+    },
+
+    dosa: {
+        name: "Masala Dosa",
+        ingredients: "Dosa Batter, Potato, Onion, Mustard Seeds, Curry Leaves, Turmeric",
+        time: "30 Minutes",
+        steps: "Prepare potato masala using boiled potatoes, onion and spices. Spread dosa batter on a hot pan. Add potato masala and fold."
+    },
+
+    chole: {
+        name: "Chole Masala",
+        ingredients: "Chickpeas, Onion, Tomato, Ginger, Garlic, Chole Masala, Cumin",
+        time: "35 Minutes",
+        steps: "Soak and boil chickpeas until soft. Prepare onion and tomato masala. Add chole masala and chickpeas. Cook until gravy thickens."
+    },
+
+    biryani: {
+        name: "Veg Biryani",
+        ingredients: "Rice, Carrot, Peas, Beans, Potato, Onion, Biryani Masala, Mint",
+        time: "35 Minutes",
+        steps: "Cook vegetables with onion and biryani spices. Layer with cooked rice. Add mint and coriander. Cover and cook on low heat."
     }
 };
 
@@ -105,8 +181,8 @@ document.getElementById("signupForm").addEventListener("submit", function(e) {
 
     e.preventDefault();
 
-    const name = document.getElementById("signupName").value;
-    const email = document.getElementById("signupEmail").value;
+    const name = document.getElementById("signupName").value.trim();
+    const email = document.getElementById("signupEmail").value.trim();
     const password = document.getElementById("signupPassword").value;
     const confirm = document.getElementById("confirmPassword").value;
 
@@ -132,7 +208,7 @@ document.getElementById("loginForm").addEventListener("submit", function(e) {
 
     e.preventDefault();
 
-    const email = document.getElementById("loginEmail").value;
+    const email = document.getElementById("loginEmail").value.trim();
     const password = document.getElementById("loginPassword").value;
 
     const user = JSON.parse(localStorage.getItem("smartRecipeUser"));
@@ -291,7 +367,7 @@ function cancelPhotos() {
 }
 
 
-/* FIND RECIPES */
+/* FIND VEGETABLE RECIPES */
 
 function findRecipe() {
 
@@ -301,7 +377,6 @@ function findRecipe() {
     }
 
     const selects = document.querySelectorAll(".vegetable-select");
-
     const result = document.getElementById("recipeResult");
 
     const missing = Array.from(selects).some(select => !select.value);
@@ -312,7 +387,7 @@ function findRecipe() {
     }
 
     result.innerHTML =
-        "<h2 class='recipe-heading'>Your Vegetable Recipes</h2>";
+        "<h2 class='recipe-heading'>🥗 Your Vegetable Recipes</h2>";
 
     uploadedPhotos.forEach((file, index) => {
 
@@ -339,12 +414,10 @@ function findRecipe() {
         fileText.textContent = "Uploaded Photo: " + file.name;
 
         const ingredients = document.createElement("p");
-        ingredients.textContent =
-            "Ingredients: " + recipe.ingredients;
+        ingredients.textContent = "Ingredients: " + recipe.ingredients;
 
         const time = document.createElement("p");
-        time.textContent =
-            "Cooking Time: " + recipe.time;
+        time.textContent = "Cooking Time: " + recipe.time;
 
         const viewButton = document.createElement("button");
         viewButton.className = "view-btn";
@@ -354,8 +427,7 @@ function findRecipe() {
         details.className = "recipe-details hidden";
 
         const preparation = document.createElement("p");
-        preparation.textContent =
-            "Preparation: " + recipe.steps;
+        preparation.textContent = "Preparation: " + recipe.steps;
 
         details.appendChild(preparation);
 
@@ -378,86 +450,45 @@ function findRecipe() {
         card.appendChild(details);
 
         result.appendChild(card);
-
     });
 
     result.scrollIntoView({ behavior: "smooth" });
 }
 
 
-/* POPULAR RECIPES */
-
-const popularRecipes = {
-
-    salad: [
-        "Vegetable Salad",
-        "Cucumber, Tomato, Carrot, Lemon",
-        "Cut all vegetables, mix with lemon juice and salt."
-    ],
-
-    soup: [
-        "Vegetable Soup",
-        "Carrot, Tomato, Onion, Water, Salt",
-        "Boil vegetables, add seasoning and cook until soft."
-    ],
-
-    bowl: [
-        "Healthy Bowl",
-        "Mixed Vegetables, Rice, Lemon",
-        "Cook vegetables and serve with rice."
-    ],
-
-    pasta: [
-        "Vegetable Pasta",
-        "Pasta, Tomato, Onion, Capsicum",
-        "Boil pasta, prepare vegetable sauce and mix."
-    ],
-
-    potato: [
-        "Potato Sabzi",
-        "Potato, Oil, Salt, Turmeric",
-        "Cook potatoes with spices until soft."
-    ],
-
-    fresh: [
-        "Fresh Salad",
-        "Cucumber, Tomato, Carrot, Lemon",
-        "Chop vegetables and mix with lemon and salt."
-    ],
-
-    carrot: [
-        "Carrot Sabzi",
-        "Carrot, Cumin, Oil, Salt",
-        "Cook carrots with cumin and spices."
-    ],
-
-    spinach: [
-        "Palak Sabzi",
-        "Spinach, Garlic, Oil, Salt",
-        "Cook spinach with garlic and salt."
-    ]
-
-};
-
+/* POPULAR RECIPE BUTTONS */
 
 function showPopularRecipe(type) {
 
     const recipe = popularRecipes[type];
 
-    document.getElementById("popularResult").innerHTML = `
+    if (!recipe) return;
+
+    const result = document.getElementById("popularResult");
+
+    result.innerHTML = `
         <div class="result-card">
-            <h2>${recipe[0]}</h2>
-            <p><b>Ingredients:</b> ${recipe[1]}</p>
-            <p><b>Preparation:</b> ${recipe[2]}</p>
+            <h2>🍲 ${recipe.name}</h2>
+
+            <p><b>⏱ Cooking Time:</b> ${recipe.time}</p>
+
+            <div class="recipe-details">
+                <p><b>🥕 Ingredients:</b></p>
+                <p>${recipe.ingredients}</p>
+            </div>
+
+            <div class="recipe-details">
+                <p><b>👨‍🍳 Preparation:</b></p>
+                <p>${recipe.steps}</p>
+            </div>
         </div>
     `;
 
-    document.getElementById("popularResult")
-        .scrollIntoView({ behavior: "smooth" });
+    result.scrollIntoView({ behavior: "smooth" });
 }
 
 
-/* CONTACT */
+/* CONTACT FORM */
 
 document.getElementById("contactForm").addEventListener("submit", function(e) {
 
