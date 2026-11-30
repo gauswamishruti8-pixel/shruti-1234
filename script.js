@@ -89,6 +89,7 @@ const recipes = {
 /* PAGE CHANGE */
 
 function showPage(pageId) {
+
     document.getElementById("loginPage").classList.add("hidden");
     document.getElementById("signupPage").classList.add("hidden");
     document.getElementById("mainWebsite").classList.add("hidden");
@@ -99,6 +100,7 @@ function showPage(pageId) {
 /* SIGN UP */
 
 document.getElementById("signupForm").addEventListener("submit", function(e) {
+
     e.preventDefault();
 
     const name = document.getElementById("signupName").value;
@@ -124,6 +126,7 @@ document.getElementById("signupForm").addEventListener("submit", function(e) {
 /* SIGN IN */
 
 document.getElementById("loginForm").addEventListener("submit", function(e) {
+
     e.preventDefault();
 
     const email = document.getElementById("loginEmail").value;
@@ -132,19 +135,25 @@ document.getElementById("loginForm").addEventListener("submit", function(e) {
     const user = JSON.parse(localStorage.getItem("smartRecipeUser"));
 
     if (user && user.email === email && user.password === password) {
+
         alert("Login Successful! Welcome " + user.name);
 
         showPage("mainWebsite");
         this.reset();
+
     } else {
+
         alert("Invalid Email or Password. Please Sign Up first.");
+
     }
 });
 
 /* LOGOUT */
 
 function logout() {
+
     showPage("loginPage");
+
     alert("You have logged out successfully!");
 }
 
@@ -173,8 +182,6 @@ imageInput.addEventListener("change", function() {
 
     uploadedPhotos = uploadedPhotos.concat(validFiles);
 
-    // Clear current file input so the same photo
-    // can also be selected again if required.
     this.value = "";
 
     renderPreviews();
@@ -219,19 +226,23 @@ function renderPreviews() {
         const defaultOption = document.createElement("option");
         defaultOption.value = "";
         defaultOption.textContent = "Choose Vegetable";
+
         select.appendChild(defaultOption);
 
         Object.keys(recipes).forEach(key => {
+
             const option = document.createElement("option");
+
             option.value = key;
             option.textContent = recipes[key].name;
+
             select.appendChild(option);
         });
 
-        // Try to guess the vegetable from its filename.
         const fileName = file.name.toLowerCase();
 
         for (let key of Object.keys(recipes)) {
+
             if (fileName.includes(key)) {
                 select.value = key;
                 break;
@@ -262,7 +273,9 @@ function cancelPhotos() {
     photoURLs = [];
 
     imageInput.value = "";
+
     previewContainer.innerHTML = "";
+
     document.getElementById("recipeResult").innerHTML = "";
 
     photoCount.innerText = "No photos selected";
@@ -290,7 +303,8 @@ function findRecipe() {
         return;
     }
 
-    result.innerHTML = "<h2 class='recipe-heading'>Your Vegetable Recipes</h2>";
+    result.innerHTML =
+        "<h2 class='recipe-heading'>Your Vegetable Recipes</h2>";
 
     uploadedPhotos.forEach((file, index) => {
 
@@ -354,7 +368,6 @@ function findRecipe() {
         card.appendChild(details);
 
         result.appendChild(card);
-
     });
 
     result.scrollIntoView({ behavior: "smooth" });
@@ -411,7 +424,6 @@ const popularRecipes = {
         "Spinach, Garlic, Oil, Salt",
         "Cook spinach with garlic and salt."
     ]
-
 };
 
 function showPopularRecipe(type) {
