@@ -1,323 +1,318 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-    scroll-behavior: smooth;
+const recipes = {
+    tomato: {
+        name: "Tomato Curry",
+        ingredients: "Tomato, Onion, Oil, Salt, Spices",
+        time: "20 Minutes",
+        steps: "Chop tomatoes and onions. Heat oil, add spices and cook until soft."
+    },
+
+    potato: {
+        name: "Potato Sabzi",
+        ingredients: "Potato, Oil, Salt, Turmeric, Chilli",
+        time: "25 Minutes",
+        steps: "Cut potatoes. Heat oil, add spices and cook until soft."
+    },
+
+    onion: {
+        name: "Onion Masala",
+        ingredients: "Onion, Tomato, Oil, Salt, Spices",
+        time: "15 Minutes",
+        steps: "Cook onions with oil and spices. Add tomatoes and cook well."
+    },
+
+    carrot: {
+        name: "Carrot Sabzi",
+        ingredients: "Carrot, Oil, Salt, Cumin",
+        time: "20 Minutes",
+        steps: "Cut carrots, add cumin and cook until soft."
+    },
+
+    spinach: {
+        name: "Palak Sabzi",
+        ingredients: "Spinach, Garlic, Oil, Salt",
+        time: "20 Minutes",
+        steps: "Wash spinach, chop it and cook with garlic and salt."
+    },
+
+    capsicum: {
+        name: "Capsicum Sabzi",
+        ingredients: "Capsicum, Onion, Oil, Salt, Spices",
+        time: "20 Minutes",
+        steps: "Cut capsicum and onion. Cook with spices until soft."
+    },
+
+    cabbage: {
+        name: "Cabbage Sabzi",
+        ingredients: "Cabbage, Onion, Oil, Salt, Turmeric",
+        time: "20 Minutes",
+        steps: "Chop cabbage and cook with onion and spices."
+    },
+
+    cauliflower: {
+        name: "Cauliflower Sabzi",
+        ingredients: "Cauliflower, Potato, Oil, Salt, Spices",
+        time: "25 Minutes",
+        steps: "Cut cauliflower and potato. Cook with spices until soft."
+    }
+};
+
+// PAGE CHANGE
+
+function showPage(pageId) {
+    document.getElementById("loginPage").classList.add("hidden");
+    document.getElementById("signupPage").classList.add("hidden");
+    document.getElementById("mainWebsite").classList.add("hidden");
+
+    document.getElementById(pageId).classList.remove("hidden");
 }
 
-body {
-    background-color: #f5fff5;
-    color: rgb(108, 147, 226);
-}
+// SIGN UP
 
-.hidden {
-    display: none !important;
-}
+document.getElementById("signupForm").addEventListener("submit", function(e) {
+    e.preventDefault();
 
-/* LOGIN AND SIGNUP */
+    const name = document.getElementById("signupName").value;
+    const email = document.getElementById("signupEmail").value;
+    const password = document.getElementById("signupPassword").value;
+    const confirm = document.getElementById("confirmPassword").value;
 
-.auth-page {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: linear-gradient(135deg, lightpink, #7ad47c);
-}
-
-.auth-box {
-    background-color:darkblue
-        width: 320px;
-    padding: 35px;
-    border-radius: 15px;
-    text-align: center;
-    box-shadow: 0 5px 25px rgb(152, 78, 179);
-}
-
-.auth-box h1 {
-    color: rgb(126, 191, 224);
-    margin-bottom: 15px;
-}
-
-.auth-box p {
-    margin: 15px 0;
-}
-
-input,
-textarea {
-    width: 100%;
-    padding: 13px;
-     margin: 10px 0;
-    border: 1px solid rgb(74, 94, 224);
-    border-radius: 7px;
-    outline: none;
-}
-
-button,
-.main-btn {
-    background: lightseagreen;
-    color: lightgoldenrodyellow;
-    padding: 12px 22px;
-    border: none;
-    border-radius: 7px;
-    cursor: pointer;
-    text-decoration: none;
-}
-
-button:hover,
-.main-btn:hover {
-    background: #145b2b;
-}
-
-.auth-box button {
-    width: 100%;
-}
-
-.auth-box a {
-    color: #238442;
-}
-
-/* HEADER */
-
-header {
-    background: rgb(209, 207, 211);
-    padding: 20px 5%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    box-shadow: 0 2px 10px rgba(5, 5, 5, 0.067);
-}
-
-.logo {
-    font-size: 25px;
-    font-weight: bold;
-    color: #238442;
-}
-
-nav {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 18px;
-}
-
-nav a {
-    text-decoration: none;
-    color: #263b2b;
-    font-weight: bold;
-}
-
-nav a:hover {
-    color: #238442;
-}
-
-/* HOME */
-
-.hero {
-    min-height: 530px;
-    display: flex;
-    align-items: center;
-    padding: 60px 8%;
-
-    /* ONLY VEG IMAGE */
-    background:
-        linear-gradient(#0005, #0005),
-        url("https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=1600")
-        center/cover;
-
-    color: whitesmoke;
-}
-
-.hero-content {
-    max-width: 650px;
-}
-
-.hero h1 {
-    font-size: 45px;
-    margin-bottom: 20px;
-}
-
-.hero h2 {
-    font-size: 27px;
-    margin-bottom: 20px;
-}
-
-.hero p {
-    font-size: 18px;
-    margin-bottom: 30px;
-    line-height: 1.7;
-}
-
-/* SCANNER */
-
-.scanner,
-.popular,
-.about,
-.contact {
-    padding: 75px 8%;
-    text-align: center;
-}
-
-.scanner h1,
-.popular h1,
-.about h1,
-.contact h1 {
-    font-size: 32px;
-    color: #238442;
-    margin-bottom: 18px;
-}
-
-.upload-box {
-    background: lightgrey;
-    max-width: 600px;
-    padding: 30px;
-    margin: 35px auto;
-    border-radius: 15px;
-    box-shadow: 0 3px 15px #0002;
-}
-
-.upload-box input {
-    border: none;
-}
-
-.preview {
-    max-width: 100%;
-    max-height: 300px;
-    object-fit: contain;
-    border-radius: 10px;
-    margin: 20px;
-}
-
-/* RECIPE RESULT */
-
-.result-card {
-    background: white;
-    padding: 25px;
-    max-width: 650px;
-    margin: 25px auto;
-    text-align: left;
-    border-radius: 12px;
-    box-shadow: 0 3px 15px #0002;
-    line-height: 1.9;
-}
-
-.result-card h2 {
-    color: #238442;
-}
-
-/* POPULAR */
-
-.recipe-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 25px;
-    margin-top: 40px;
-}
-
-.recipe-card {
-    background: white;
-    border-radius: 12px;
-    overflow: hidden;
-    padding-bottom: 25px;
-    box-shadow: 0 3px 15px #0002;
-}
-
-.recipe-card img {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
-}
-
-.recipe-card h2 {
-    margin: 15px;
-}
-
-.recipe-card p {
-    margin: 12px;
-}
-
-/* ABOUT */
-
-.about {
-    background: #e7f5e8;
-}
-
-.about > p {
-    max-width: 800px;
-    margin: 20px auto;
-    line-height: 1.9;
-}
-
-.features {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 20px;
-    margin-top: 40px;
-}
-.features div {
-        background: lightgrey;
-    padding: 30px;
-    border-radius: 12px;
-}
-
-.features h2 {
-    color: #238442;
-    margin-bottom: 15px;
-}
-
-/* CONTACT */
-
-.contact form {
-    max-width: 550px;
-    margin: 30px auto;
-    background: rgb(186, 182, 237);
-    padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 3px 15px #0002;
-}
-
-textarea {
-    height: 130px;
-    resize: vertical;
-}
-
-.contact button {
-    width: 100%;
-}
-
-/* FOOTER */
-
-footer {
-    background: #174b2b;
-    color: pink;
-    text-align: center;
-    padding: 35px;
-    line-height: 2;
-}
-
-/* MOBILE */
-
-@media (max-width: 768px) {
-
-    header {
-        flex-direction: column;
-        gap: 20px;
+    if (password !== confirm) {
+        alert("Passwords do not match!");
+        return;
     }
 
-    nav {
-        justify-content: center;
-    }
+    const user = { name, email, password };
 
-    .hero h1 {
-        font-size: 32px;
-    }
+    localStorage.setItem("smartRecipeUser", JSON.stringify(user));
 
-    .hero h2 {
-        font-size: 21px;
-    }
+    alert("Account Created Successfully!");
 
-    .auth-box {
-        width: 90%;
+    this.reset();
+    showPage("loginPage");
+});
+
+// SIGN IN
+
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const email = document.getElementById("loginEmail").value;
+    const password = document.getElementById("loginPassword").value;
+
+    const user = JSON.parse(localStorage.getItem("smartRecipeUser"));
+
+    if (user && user.email === email && user.password === password) {
+        alert("Login Successful! Welcome " + user.name);
+
+        showPage("mainWebsite");
+        this.reset();
+    } else {
+        alert("Invalid Email or Password. Please Sign Up first.");
     }
+});
+
+// LOGOUT
+
+function logout() {
+    showPage("loginPage");
+    alert("You have logged out successfully!");
 }
+
+// MULTIPLE IMAGE UPLOAD
+
+const imageInput = document.getElementById("vegetableImage");
+const previewContainer = document.getElementById("previewContainer");
+
+imageInput.addEventListener("change", function() {
+
+    const files = Array.from(this.files);
+
+    previewContainer.innerHTML = "";
+    document.getElementById("recipeResult").innerHTML = "";
+
+    if (files.length > 8) {
+        alert("Please select maximum 8 photos only!");
+        this.value = "";
+        return;
+    }
+
+    if (files.some(file => !file.type.startsWith("image/"))) {
+        alert("Please select image files only!");
+        this.value = "";
+        return;
+    }
+
+    files.forEach(file => {
+
+        const reader = new FileReader();
+
+        reader.onload = function(e) {
+
+            const item = document.createElement("div");
+            item.className = "preview-item";
+
+            const img = document.createElement("img");
+            img.src = e.target.result;
+            img.alt = "Vegetable preview";
+
+            const name = document.createElement("p");
+            name.textContent = file.name;
+
+            item.appendChild(img);
+            item.appendChild(name);
+
+            previewContainer.appendChild(item);
+        };
+
+        reader.readAsDataURL(file);
+
+    });
+
+});
+
+// FIND RECIPE FROM MULTIPLE PHOTOS
+
+function findRecipe() {
+
+    const files = Array.from(imageInput.files);
+
+    const result = document.getElementById("recipeResult");
+
+    if (files.length === 0) {
+        alert("Please upload vegetable photos first!");
+        return;
+    }
+
+    result.innerHTML = "";
+
+    let found = [];
+
+    files.forEach(file => {
+
+        const fileName = file.name.toLowerCase();
+
+        for (let vegetable in recipes) {
+
+            if (fileName.includes(vegetable)) {
+
+                found.push({
+                    ...recipes[vegetable],
+                    imageName: file.name
+                });
+
+            }
+
+        }
+
+    });
+
+    if (found.length === 0) {
+
+        result.innerHTML = `
+            <div class="result-card">
+                <h2>Photos Uploaded Successfully!</h2>
+                <p>You uploaded ${files.length} photos.</p>
+                <p>For this demo, rename your images using vegetable names such as tomato.jpg, potato.jpg, onion.jpg, carrot.jpg, spinach.jpg, capsicum.jpg, cabbage.jpg or cauliflower.jpg.</p>
+                <p>Automatic recognition of vegetables from image content requires an AI image recognition service.</p>
+            </div>
+        `;
+
+        return;
+    }
+
+    found.forEach(recipe => {
+
+        result.innerHTML += `
+            <div class="result-card">
+                <h2>${recipe.name}</h2>
+                <p><b>Uploaded Photo:</b> ${recipe.imageName}</p>
+                <p><b>Ingredients:</b> ${recipe.ingredients}</p>
+                <p><b>Cooking Time:</b> ${recipe.time}</p>
+                <p><b>Preparation:</b> ${recipe.steps}</p>
+            </div>
+        `;
+
+    });
+
+}
+
+// POPULAR RECIPES
+
+const popularRecipes = {
+
+    salad: [
+        "Vegetable Salad",
+        "Cucumber, Tomato, Carrot, Lemon",
+        "Cut vegetables, mix with lemon juice and salt."
+    ],
+
+    soup: [
+        "Vegetable Soup",
+        "Carrot, Tomato, Onion, Water, Salt",
+        "Boil vegetables, add seasoning and cook."
+    ],
+
+    bowl: [
+        "Healthy Bowl",
+        "Mixed Vegetables, Rice, Lemon",
+        "Cook vegetables and serve with rice."
+    ],
+
+    pasta: [
+        "Vegetable Pasta",
+        "Pasta, Tomato, Onion, Capsicum",
+        "Boil pasta, prepare vegetable sauce and mix."
+    ],
+
+    potato: [
+        "Potato Sabzi",
+        "Potato, Oil, Salt, Turmeric, Chilli",
+        "Cook potatoes with spices until soft."
+    ],
+
+    fresh: [
+        "Fresh Salad",
+        "Cucumber, Tomato, Carrot, Lemon",
+        "Chop all vegetables and mix with lemon and salt."
+    ],
+
+    carrot: [
+        "Carrot Recipe",
+        "Carrot, Cumin, Oil, Salt",
+        "Cook chopped carrots with cumin and spices."
+    ],
+
+    spinach: [
+        "Spinach Recipe",
+        "Spinach, Garlic, Oil, Salt",
+        "Wash and chop spinach. Cook with garlic and salt."
+    ]
+
+};
+
+function showPopularRecipe(type) {
+
+    const recipe = popularRecipes[type];
+
+    document.getElementById("popularResult").innerHTML = `
+        <div class="result-card">
+            <h2>${recipe[0]}</h2>
+            <p><b>Ingredients:</b> ${recipe[1]}</p>
+            <p><b>Preparation:</b> ${recipe[2]}</p>
+        </div>
+    `;
+
+}
+
+// CONTACT
+
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    document.getElementById("contactMessage").innerText =
+        "Thank you! Your message has been submitted successfully.";
+
+    this.reset();
+
+});
