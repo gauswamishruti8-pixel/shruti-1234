@@ -1,133 +1,188 @@
+const recipes = {
+    tomato: {
+        name: "Tomato Curry",
+        ingredients: "Tomato, Onion, Oil, Salt, Spices",
+        time: "20 Minutes",
+        steps: "Chop tomatoes and onions. Heat oil, add spices, add vegetables and cook until soft."
+    },
 
-const recipes = [
-  {
-    name: "Pizza",
-    category: "Dinner",
-    time: "30 Minutes",
-    image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600",
-    ingredients: ["Pizza Base", "Cheese", "Tomato Sauce", "Vegetables"],
-    steps: ["Spread sauce on pizza base.", "Add vegetables and cheese.", "Bake until ready."]
-  },
-  {
-    name: "Burger",
-    category: "Lunch",
-    time: "20 Minutes",
-    image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600",
-    ingredients: ["Burger Bun", "Potato Patty", "Cheese", "Lettuce"],
-    steps: ["Cook the patty.", "Toast the bun.", "Add cheese and vegetables."]
-  },
-  {
-    name: "Pasta",
-    category: "Dinner",
-    time: "25 Minutes",
-    image: "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=600",
-    ingredients: ["Pasta", "Tomato Sauce", "Garlic", "Cheese"],
-    steps: ["Boil pasta.", "Prepare tomato sauce.", "Mix everything together."]
-  },
-  {
-    name: "Pancakes",
-    category: "Breakfast",
-    time: "15 Minutes",
-    image: "https://images.unsplash.com/photo-1528207776546-365bb710ee93?w=600",
-    ingredients: ["Flour", "Milk", "Sugar", "Egg"],
-    steps: ["Mix all ingredients.", "Pour batter into pan.", "Cook both sides."]
-  },
-  {
-    name: "Chocolate Cake",
-    category: "Dessert",
-    time: "45 Minutes",
-    image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600",
-    ingredients: ["Flour", "Cocoa", "Sugar", "Milk"],
-    steps: ["Mix ingredients.", "Prepare cake batter.", "Bake until cooked."]
-  },
-  {
-    name: "Healthy Salad",
-    category: "Lunch",
-    time: "10 Minutes",
-    image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600",
-    ingredients: ["Lettuce", "Tomato", "Cucumber", "Lemon"],
-    steps: ["Wash vegetables.", "Cut vegetables.", "Mix and add lemon."]
-  }
-];
+    potato: {
+        name: "Potato Sabzi",
+        ingredients: "Potato, Oil, Salt, Turmeric, Chilli",
+        time: "25 Minutes",
+        steps: "Cut potatoes. Heat oil, add spices and potatoes. Cook until soft."
+    },
 
-let category = "All";
+    onion: {
+        name: "Onion Masala",
+        ingredients: "Onion, Tomato, Oil, Salt, Spices",
+        time: "15 Minutes",
+        steps: "Slice onions, cook with oil and spices, add tomato and cook well."
+    },
 
-let favourites = JSON.parse(
-  localStorage.getItem("favourites") || "[]"
-);
+    carrot: {
+        name: "Carrot Sabzi",
+          ingredients: "Carrot, Oil, Salt, Cumin",
+        time: "20 Minutes",
+        steps: "Cut carrots, heat oil, add cumin and carrots. Cook until soft."
+    },
 
-function showRecipes() {
-  const search = document.getElementById("search").value.toLowerCase();
+    spinach: {
+        name: "Palak Sabzi",
+        ingredients: "Spinach, Garlic, Oil, Salt",
+        time: "20 Minutes",
+        steps: "Wash spinach, chop it and cook with garlic, oil and salt."
+    }
+};
 
-  const filtered = recipes.filter(recipe =>
-    (category === "All" || recipe.category === category) &&
-    recipe.name.toLowerCase().includes(search)
-  );
+function showPage(pageId) {
+    document.getElementById("loginPage").classList.add("hidden");
+    document.getElementById("signupPage").classList.add("hidden");
+    document.getElementById("mainWebsite").classList.add("hidden");
 
-  document.getElementById("recipeList").innerHTML =
-    filtered.map(recipe => {
-      const index = recipes.indexOf(recipe);
+    document.getElementById(pageId).classList.remove("hidden");
+}
 
-      return `
-        <div class="card" onclick="openRecipe(${index})">
-          <img src="${recipe.image}" alt="${recipe.name}">
-          <div class="card-info">
-            <button class="fav"
-              onclick="toggleFav(event, ${index})">
-              ${favourites.includes(index) ? "❤️" : "🤍"}
-            </button>
-            <h3>${recipe.name}</h3>
-            <p>${recipe.category} • ⏱️ ${recipe.time}</p>
-          </div>
+// SIGN UP
+document.getElementById("signupForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("signupName").value;
+    const email = document.getElementById("signupEmail").value;
+    const password = document.getElementById("signupPassword").value;
+    const confirm = document.getElementById("confirmPassword").value;
+
+    if(password !== confirm) {
+        alert("Passwords do not match!");
+        return;
+    }
+
+    const user = { name, email, password };
+
+    localStorage.setItem("smartRecipeUser", JSON.stringify(user));
+
+    alert("Account Created Successfully!");
+    this.reset();
+    showPage("loginPage");
+});
+
+// SIGN IN
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const email = document.getElementById("loginEmail").value;
+    const password = document.getElementById("loginPassword").value;
+
+    const user = JSON.parse(localStorage.getItem("smartRecipeUser"));
+
+    if(user && user.email === email && user.password === password) {
+        alert("Login Successful! Welcome " + user.name);
+        showPage("mainWebsite");
+        document.getElementById("loginForm").reset();
+    } else {
+        alert("Invalid Email or Password. Please Sign Up first.");
+    }
+});
+
+// LOGOUT
+function logout() {
+    showPage("loginPage");
+    alert("You have logged out successfully!");
+}
+
+// IMAGE PREVIEW
+const imageInput = document.getElementById("vegetableImage");
+
+imageInput.addEventListener("change", function() {
+    const file = this.files[0];
+
+    if(file) {
+        if(!file.type.startsWith("image/")) {
+            alert("Please select an image file.");
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function(e) {
+            const preview = document.getElementById("preview");
+            preview.src = e.target.result;
+            preview.classList.remove("hidden");
+        };
+
+        reader.readAsDataURL(file);
+    }
+});
+
+// FIND RECIPE
+function findRecipe() {
+    const file = imageInput.files[0];
+
+    if(!file) {
+        alert("Please upload a vegetable image first!");
+        return;
+    }
+
+    const fileName = file.name.toLowerCase();
+    const result = document.getElementById("recipeResult");
+
+    let found = [];
+
+    for(let vegetable in recipes) {
+        if(fileName.includes(vegetable)) {
+              found.push(recipes[vegetable]);
+        }
+    }
+
+    if(found.length === 0) {
+        result.innerHTML = `
+        <div class="result-card">
+            <h2>Recipe Suggestions</h2>
+            <p>Image uploaded successfully!</p>
+            <p>Demo version: rename the image using a vegetable name
+            like tomato.jpg, potato.jpg, onion.jpg, carrot.jpg or spinach.jpg
+            to see its sample recipe.</p>
+            <p>Automatic vegetable recognition requires an AI image recognition service.</p>
+        </div>`;
+        return;
+    }
+
+    result.innerHTML = found.map(recipe => `
+        <div class="result-card">
+            <h2>${recipe.name}</h2>
+            <p><b>Ingredients:</b> ${recipe.ingredients}</p>
+            <p><b>Cooking Time:</b> ${recipe.time}</p>
+            <p><b>Preparation:</b> ${recipe.steps}</p>
         </div>
-      `;
-    }).join("") || "<p>No recipes found!</p>";
+    `).join("");
 }
 
-function filterRecipes(selected) {
-  category = selected;
-  showRecipes();
+// POPULAR RECIPES
+const popularRecipes = {
+    salad: ["Vegetable Salad", "Cucumber, Tomato, Carrot, Lemon", "Cut all vegetables, mix with lemon juice and salt."],
+    soup: ["Vegetable Soup", "Carrot, Tomato, Onion, Water, Salt", "Boil vegetables, add seasoning and cook until soft."],
+    bowl: ["Healthy Bowl", "Mixed vegetables, Rice, Lemon", "Cook vegetables and serve with rice."],
+    pasta: ["Vegetable Pasta", "Pasta, Tomato, Onion, Capsicum", "Boil pasta, prepare vegetable sauce and mix."]
+};
+
+function showPopularRecipe(type) {
+    const recipe = popularRecipes[type];
+
+    document.getElementById("popularResult").innerHTML = `
+        <div class="result-card">
+            <h2>${recipe[0]}</h2>
+            <p><b>Ingredients:</b> ${recipe[1]}</p>
+            <p><b>Preparation:</b> ${recipe[2]}</p>
+        </div>
+    `;
 }
 
-function toggleFav(event, index) {
-  event.stopPropagation();
+// CONTACT
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
 
-  if (favourites.includes(index)) {
-    favourites = favourites.filter(x => x !== index);
-  } else {
-    favourites.push(index);
-  }
+    document.getElementById("contactMessage").innerText =
+    "Thank you! Your message has been submitted successfully.";
 
-  localStorage.setItem("favourites", JSON.stringify(favourites));
-  showRecipes();
-}
-
-function openRecipe(index) {
-  const recipe = recipes[index];
-
-  document.getElementById("recipeDetails").innerHTML = `
-    <h2>${recipe.name}</h2>
-    <img src="${recipe.image}" alt="${recipe.name}">
-    <p>⏱️ Cooking Time: ${recipe.time}</p>
-
-    <h3>🥗 Ingredients</h3>
-    <ul>
-      ${recipe.ingredients.map(x => `<li>${x}</li>`).join("")}
-    </ul>
-
-    <h3>👨‍🍳 Preparation Steps</h3>
-    <ol>
-      ${recipe.steps.map(x => `<li>${x}</li>`).join("")}
-    </ol>
-  `;
-
-  document.getElementById("recipeModal").style.display = "block";
-}
-
-function closeRecipe() {
-  document.getElementById("recipeModal").style.display = "none";
-}
-
-document.getElementById("search").addEventListener("input", showRecipes);
-
-showRecipes();
+    this.reset();
+});
