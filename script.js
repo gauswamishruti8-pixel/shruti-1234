@@ -86,6 +86,7 @@ const recipes = {
     }
 };
 
+
 /* PAGE CHANGE */
 
 function showPage(pageId) {
@@ -96,6 +97,7 @@ function showPage(pageId) {
 
     document.getElementById(pageId).classList.remove("hidden");
 }
+
 
 /* SIGN UP */
 
@@ -123,6 +125,7 @@ document.getElementById("signupForm").addEventListener("submit", function(e) {
     showPage("loginPage");
 });
 
+
 /* SIGN IN */
 
 document.getElementById("loginForm").addEventListener("submit", function(e) {
@@ -142,11 +145,10 @@ document.getElementById("loginForm").addEventListener("submit", function(e) {
         this.reset();
 
     } else {
-
         alert("Invalid Email or Password. Please Sign Up first.");
-
     }
 });
+
 
 /* LOGOUT */
 
@@ -156,6 +158,7 @@ function logout() {
 
     alert("You have logged out successfully!");
 }
+
 
 /* MULTIPLE PHOTO UPLOAD */
 
@@ -188,6 +191,7 @@ imageInput.addEventListener("change", function() {
 
     document.getElementById("recipeResult").innerHTML = "";
 });
+
 
 /* SHOW PHOTO PREVIEWS */
 
@@ -239,6 +243,8 @@ function renderPreviews() {
             select.appendChild(option);
         });
 
+        // Guess vegetable from filename
+
         const fileName = file.name.toLowerCase();
 
         for (let key of Object.keys(recipes)) {
@@ -257,6 +263,7 @@ function renderPreviews() {
         previewContainer.appendChild(item);
     });
 }
+
 
 /* CANCEL ALL PHOTOS */
 
@@ -282,6 +289,7 @@ function cancelPhotos() {
 
     alert("All uploaded photos cancelled!");
 }
+
 
 /* FIND RECIPES */
 
@@ -314,7 +322,6 @@ function findRecipe() {
 
         const vegetable = select.value;
         const recipe = recipes[vegetable];
-
         const url = photoURLs[index];
 
         const card = document.createElement("div");
@@ -332,10 +339,12 @@ function findRecipe() {
         fileText.textContent = "Uploaded Photo: " + file.name;
 
         const ingredients = document.createElement("p");
-        ingredients.textContent = "Ingredients: " + recipe.ingredients;
+        ingredients.textContent =
+            "Ingredients: " + recipe.ingredients;
 
         const time = document.createElement("p");
-        time.textContent = "Cooking Time: " + recipe.time;
+        time.textContent =
+            "Cooking Time: " + recipe.time;
 
         const viewButton = document.createElement("button");
         viewButton.className = "view-btn";
@@ -345,7 +354,8 @@ function findRecipe() {
         details.className = "recipe-details hidden";
 
         const preparation = document.createElement("p");
-        preparation.textContent = "Preparation: " + recipe.steps;
+        preparation.textContent =
+            "Preparation: " + recipe.steps;
 
         details.appendChild(preparation);
 
@@ -368,10 +378,12 @@ function findRecipe() {
         card.appendChild(details);
 
         result.appendChild(card);
+
     });
 
     result.scrollIntoView({ behavior: "smooth" });
 }
+
 
 /* POPULAR RECIPES */
 
@@ -424,7 +436,9 @@ const popularRecipes = {
         "Spinach, Garlic, Oil, Salt",
         "Cook spinach with garlic and salt."
     ]
+
 };
+
 
 function showPopularRecipe(type) {
 
@@ -441,6 +455,7 @@ function showPopularRecipe(type) {
     document.getElementById("popularResult")
         .scrollIntoView({ behavior: "smooth" });
 }
+
 
 /* CONTACT */
 
