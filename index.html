@@ -3,205 +3,91 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Recipe</title>
+    <title>Smart Recipes - Login</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<!-- LOGIN -->
-<section id="loginPage" class="auth-page">
-    <div class="auth-box">
-        <h1>🥗 Smart Recipe</h1>
-        <p>Login to Continue</p>
-        <form id="loginForm">
-            <input type="email" id="loginEmail" placeholder="Enter Email" required>
-            <input type="password" id="loginPassword" placeholder="Enter Password" required>
-            <button type="submit">Sign In</button>
-        </form>
-        <p>Don't have an account?
-            <a href="#" onclick="showPage('signupPage')">Create Account</a>
-        </p>
-    </div>
-</section>
+    <div class="auth-container">
 
-<!-- SIGNUP -->
-<section id="signupPage" class="auth-page hidden">
-    <div class="auth-box">
-        <h1>Create Account</h1>
-        <p>Join Smart Recipe Today!</p>
-        <form id="signupForm">
-            <input type="text" id="signupName" placeholder="Full Name" required>
-            <input type="email" id="signupEmail" placeholder="Email Address" required>
-            <input type="password" id="signupPassword" placeholder="Create Password" required minlength="6">
-            <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
-            <button type="submit">Sign Up</button>
-        </form>
-        <p>Already have an account?
-            <a href="#" onclick="showPage('loginPage')">Sign In</a>
-        </p>
-    </div>
-</section>
+        <div class="auth-left">
+            <h1>Smart Recipes</h1>
+            <h2>Cook Healthy, Eat Happy!</h2>
 
-<!-- MAIN WEBSITE -->
-<div id="mainWebsite" class="hidden">
+            <p>
+                Discover delicious recipes, explore new tastes
+                and make your cooking experience smarter.
+            </p>
+        </div>
 
-<header>
-    <div class="logo">🥗 Smart Recipe</div>
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#scanner">Find Recipe</a>
-        <a href="#popular">Recipes</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-        <button onclick="logout()">Logout</button>
-    </nav>
-</header>
+        <div class="auth-right">
 
-<!-- HOME -->
-<section id="home" class="hero">
-    <div class="hero-content">
-        <h1>Welcome to Smart Recipe</h1>
-        <h2>Discover Delicious Recipes From Your Vegetables!</h2>
-        <p>Upload your vegetable photos and discover delicious food you can prepare.</p>
-        <a href="#scanner" class="main-btn">Explore Recipes</a>
-    </div>
-</section>
+            <div class="auth-box">
 
-<!-- SCANNER -->
-<section id="scanner" class="scanner">
-    <h1>Vegetable Recipe Scanner</h1>
-    <p>Upload multiple vegetable photos and get separate recipes.</p>
+                <h2>Welcome Back!</h2>
+                <p class="subtitle">Login to your account</p>
 
-    <div class="upload-box">
+                <div class="tabs">
+                    <button id="loginTab" class="active"
+                    onclick="showLogin()">Login</button>
 
-        <input type="file" id="vegetableImage" accept="image/*" multiple>
+                    <button id="signupTab"
+                    onclick="showSignup()">Sign Up</button>
+                </div>
 
-        <p class="upload-note">
-            Select as many photos as your device can handle.
-        </p>
+                <!-- Login Form -->
 
-        <p id="photoCount">No photos selected</p>
+                <form id="loginForm">
 
-        <div id="previewContainer" class="preview-grid"></div>
+                    <label>Email Address</label>
+                    <input type="email" id="loginEmail"
+                    placeholder="Enter your email" required>
 
-        <div class="upload-buttons">
-            <button onclick="findRecipe()">Find Recipe</button>
-            <button class="cancel-btn" onclick="cancelPhotos()">Cancel Photos</button>
+                    <label>Password</label>
+                    <input type="password" id="loginPassword"
+                    placeholder="Enter password" required>
+
+                    <button type="submit" class="main-btn">
+                        Login
+                    </button>
+
+                </form>
+
+                <!-- Signup Form -->
+
+                <form id="signupForm" style="display:none;">
+
+                    <label>Full Name</label>
+                    <input type="text" id="signupName"
+                    placeholder="Enter your name" required>
+
+                    <label>Email Address</label>
+                    <input type="email" id="signupEmail"
+                    placeholder="Enter your email" required>
+
+                    <label>Password</label>
+                    <input type="password" id="signupPassword"
+                    placeholder="Create password" required>
+
+                    <button type="submit" class="main-btn">
+                        Create Account
+                    </button>
+
+                </form>
+
+                <p class="bottom-text">
+                    Made with ❤️ for Food Lovers
+                </p>
+
+            </div>
+
         </div>
 
     </div>
 
-    <div id="recipeResult"></div>
-</section>
+    <script src="script.js"></script>
 
-<!-- POPULAR RECIPES -->
-<section id="popular" class="popular">
-    <h1>Popular Recipes</h1>
-    <p>Explore delicious vegetarian recipes.</p>
-
-    <div class="recipe-grid">
-
-        <div class="recipe-card">
-            <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600" alt="Salad">
-            <h2>Vegetable Salad</h2>
-            <button onclick="showPopularRecipe('salad')">View Recipe</button>
-        </div>
-
-        <div class="recipe-card">
-            <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600" alt="Soup">
-            <h2>Vegetable Soup</h2>
-            <button onclick="showPopularRecipe('soup')">View Recipe</button>
-        </div>
-
-        <div class="recipe-card">
-            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600" alt="Healthy bowl">
-            <h2>Healthy Bowl</h2>
-            <button onclick="showPopularRecipe('bowl')">View Recipe</button>
-        </div>
-
-        <div class="recipe-card">
-            <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=600" alt="Pasta">
-            <h2>Vegetable Pasta</h2>
-            <button onclick="showPopularRecipe('pasta')">View Recipe</button>
-        </div>
-
-        <div class="recipe-card">
-            <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=600" alt="Potato">
-            <h2>Potato Sabzi</h2>
-            <button onclick="showPopularRecipe('potato')">View Recipe</button>
-        </div>
-
-        <div class="recipe-card">
-            <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600" alt="Fresh salad">
-            <h2>Fresh Salad</h2>
-            <button onclick="showPopularRecipe('fresh')">View Recipe</button>
-        </div>
-
-        <div class="recipe-card">
-            <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600" alt="Carrot">
-            <h2>Carrot Sabzi</h2>
-            <button onclick="showPopularRecipe('carrot')">View Recipe</button>
-        </div>
-
-        <div class="recipe-card">
-            <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600" alt="Spinach">
-            <h2>Palak Sabzi</h2>
-            <button onclick="showPopularRecipe('spinach')">View Recipe</button>
-        </div>
-
-    </div>
-
-    <div id="popularResult"></div>
-</section>
-
-<!-- ABOUT -->
-<section id="about" class="about">
-    <h1>About Smart Recipe</h1>
-    <p>
-        Smart Recipe is a vegetarian recipe suggestion website.
-        Upload vegetable photos and explore suitable recipes.
-        Our goal is to make cooking easy, simple and enjoyable.
-    </p>
-
-    <div class="features">
-        <div>
-            <h2>📷 Easy Upload</h2>
-            <p>Upload multiple vegetable photos.</p>
-        </div>
-        <div>
-            <h2>🍲 Recipe Ideas</h2>
-            <p>Discover different vegetarian recipes.</p>
-        </div>
-        <div>
-            <h2>⏰ Save Time</h2>
-            <p>Find simple cooking ideas.</p>
-        </div>
-    </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact" class="contact">
-    <h1>Contact Us</h1>
-    <p>Have any questions? Contact us.</p>
-
-    <form id="contactForm">
-        <input type="text" placeholder="Your Name" required>
-        <input type="email" placeholder="Your Email" required>
-        <textarea placeholder="Your Message" required></textarea>
-        <button type="submit">Submit</button>
-    </form>
-
-    <p id="contactMessage"></p>
-</section>
-
-<footer>
-    <h2>🥗 Smart Recipe</h2>
-    <p>Make Cooking Easy and Enjoyable!</p>
-    <p>© 2026 Smart Recipe. All Rights Reserved.</p>
-</footer>
-
-</div>
-
-<script src="script.js"></script>
 </body>
 </html>
