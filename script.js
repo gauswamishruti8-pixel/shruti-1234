@@ -99,14 +99,71 @@ function showPage(pageId) {
 }
 
 
+/* SHOW / HIDE PASSWORD */
+
+function togglePassword() {
+
+    const passwordInput = document.getElementById("loginPassword");
+    const toggleButton = document.querySelector(".password-toggle");
+
+    if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        toggleButton.innerText = "Hide";
+    } else {
+        passwordInput.type = "password";
+        toggleButton.innerText = "Show";
+    }
+}
+
+
+/* REMEMBER EMAIL */
+
+const rememberedEmail = localStorage.getItem("rememberedEmail");
+
+if (rememberedEmail) {
+    document.getElementById("loginEmail").value = rememberedEmail;
+    document.getElementById("rememberMe").checked = true;
+}
+
+
+/* FORGOT PASSWORD */
+
+function forgotPassword(event) {
+
+    event.preventDefault();
+
+    const email = document.getElementById("loginEmail").value.trim();
+
+    if (!email) {
+        alert("Please enter your email address first.");
+        return;
+    }
+
+    const user = JSON.parse(localStorage.getItem("smartRecipeUser"));
+
+    if (user && user.email === email) {
+        alert("Your account was found. Please enter the password you created during Sign Up.");
+    } else {
+        alert("Account not found. Please create a new account first.");
+    }
+}
+
+
+/* SOCIAL LOGIN BUTTONS */
+
+function socialLogin(platform) {
+    alert(platform + " login is not connected yet. Please use your email and password.");
+}
+
+
 /* SIGN UP */
 
 document.getElementById("signupForm").addEventListener("submit", function(e) {
 
     e.preventDefault();
 
-    const name = document.getElementById("signupName").value;
-    const email = document.getElementById("signupEmail").value;
+    const name = document.getElementById("signupName").value.trim();
+    const email = document.getElementById("signupEmail").value.trim();
     const password = document.getElementById("signupPassword").value;
     const confirm = document.getElementById("confirmPassword").value;
 
@@ -123,6 +180,8 @@ document.getElementById("signupForm").addEventListener("submit", function(e) {
 
     this.reset();
     showPage("loginPage");
+
+    document.getElementById("loginEmail").value = email;
 });
 
 
@@ -132,12 +191,18 @@ document.getElementById("loginForm").addEventListener("submit", function(e) {
 
     e.preventDefault();
 
-    const email = document.getElementById("loginEmail").value;
+    const email = document.getElementById("loginEmail").value.trim();
     const password = document.getElementById("loginPassword").value;
 
     const user = JSON.parse(localStorage.getItem("smartRecipeUser"));
 
     if (user && user.email === email && user.password === password) {
+
+        if (document.getElementById("rememberMe").checked) {
+            localStorage.setItem("rememberedEmail", email);
+        } else {
+            localStorage.removeItem("rememberedEmail");
+        }
 
         alert("Login Successful! Welcome " + user.name);
 
