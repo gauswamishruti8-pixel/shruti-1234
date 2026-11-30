@@ -8,345 +8,317 @@
 </head>
 <body>
 
-<!-- LOGIN PAGE -->
+<!-- NEW GREEN LOGIN PAGE -->
 <section id="loginPage" class="auth-page">
+
     <div class="login-tagline">
         <h2>Healthy<br>Recipes<br>Happy Life</h2>
         <p>Fresh Food • Healthy Living</p>
     </div>
 
     <div class="auth-box">
+
         <div class="login-logo">👨‍🍳</div>
+
         <h1>Smart Recipe</h1>
-        <p class="login-subtitle">Cook Smart • Eat Healthy • Live Happy</p>
+
+        <p class="login-subtitle">
+            Cook Smart • Eat Healthy • Live Happy
+        </p>
+
         <div class="green-line"></div>
 
         <form id="loginForm">
+
             <div class="login-input">
                 <span>✉️</span>
-                <input type="email" id="loginEmail" placeholder="Enter Email" required>
+                <input type="email" id="loginEmail"
+                placeholder="Enter Email" required>
             </div>
+
             <div class="login-input">
                 <span>🔒</span>
-                <input type="password" id="loginPassword" placeholder="Enter Password" required>
+                <input type="password" id="loginPassword"
+                placeholder="Enter Password" required>
             </div>
-            <button type="submit" class="green-login-btn">➜ Sign In</button>
+
+            <button type="submit" class="green-login-btn">
+                ➜ Sign In
+            </button>
+
         </form>
 
-        <div class="or-line"><span></span><p>or</p><span></span></div>
-        <a href="#" class="create-account" onclick="showPage('signupPage')">Create Account</a>
+        <div class="or-line">
+            <span></span>
+            <p>or</p>
+            <span></span>
+        </div>
+
+        <a href="#" class="create-account"
+        onclick="showPage('signupPage')">
+            Create Account
+        </a>
+
     </div>
 
     <div class="food-decoration">
-        <div>🥗</div><div>🍝</div><div>🍲</div>
+        <div>🥗</div>
+        <div>🍝</div>
+        <div>🍲</div>
     </div>
+
 </section>
+
 
 <!-- SIGNUP PAGE -->
 <section id="signupPage" class="auth-page hidden">
+
     <div class="auth-box">
-        <div class="login-logo">🥗</div>
         <h1>Create Account</h1>
         <p>Join Smart Recipe Today!</p>
 
         <form id="signupForm">
-            <input type="text" id="signupName" placeholder="Full Name" required>
-            <input type="email" id="signupEmail" placeholder="Email Address" required>
-            <input type="password" id="signupPassword" placeholder="Create Password" required minlength="6">
-            <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+
+            <input type="text" id="signupName"
+            placeholder="Full Name" required>
+
+            <input type="email" id="signupEmail"
+            placeholder="Email Address" required>
+
+            <input type="password" id="signupPassword"
+            placeholder="Create Password"
+            required minlength="6">
+
+            <input type="password" id="confirmPassword"
+            placeholder="Confirm Password" required>
+
             <button type="submit">Sign Up</button>
+
         </form>
 
         <p>Already have an account?
-            <a href="#" onclick="showPage('loginPage')">Sign In</a>
+            <a href="#" onclick="showPage('loginPage')">
+                Sign In
+            </a>
         </p>
     </div>
+
 </section>
+
 
 <!-- MAIN WEBSITE -->
 <div id="mainWebsite" class="hidden">
 
-<!-- HEADER -->
-<header class="main-header">
-    <a href="#home" class="logo">
-        <span class="logo-icon">🌿</span>
-        Smart <span>Recipe</span>
-    </a>
+<header>
+
+    <div class="logo">🥗 Smart Recipe</div>
 
     <nav>
-        <a class="active" href="#home">⌂ Home</a>
-        <a href="#popular">♨ Recipes</a>
-        <a href="#about">👥 About Us</a>
-        <a href="#contact">✉ Contact</a>
+        <a href="#home">Home</a>
+        <a href="#scanner">Find Recipe</a>
+        <a href="#popular">Recipes</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <button onclick="logout()">Logout</button>
     </nav>
 
-    <div class="header-actions">
-        <a href="#popular" class="search-link">⌕ Search Recipes</a>
-        <button onclick="logout()" class="login-nav">👤 Logout</button>
-    </div>
 </header>
 
-<!-- HERO -->
+
+<!-- HOME -->
 <section id="home" class="hero">
+
     <div class="hero-content">
-        <p class="hero-small">WELCOME TO YOUR HEALTHY KITCHEN</p>
-        <h1>Smart <span>Recipe</span></h1>
-        <h2>Turn Your Vegetables<br>Into <em>Delicious</em> Meals!</h2>
-        <p>Upload your vegetables, discover easy and tasty vegetarian recipes with perfect spices!</p>
-        <a href="#scanner" class="main-btn">Start Exploring →</a>
-        <div class="hero-tags">
-            <span>🌿 100% Vegetarian</span>
-            <span>⏱ Easy Cooking</span>
-        </div>
+
+        <h1>Welcome to Smart Recipe</h1>
+
+        <h2>Discover Delicious Recipes From Your Vegetables!</h2>
+
+        <p>
+            Upload your vegetable photos and discover
+            delicious food you can prepare.
+        </p>
+
+        <a href="#scanner" class="main-btn">
+            Explore Recipes
+        </a>
+
     </div>
-    <div class="hero-image">
-        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=1000" alt="Delicious vegetarian food">
-        <div class="veg-badge">🌿<br>100%<br>Vegetarian</div>
-    </div>
+
 </section>
 
-<!-- VEGETABLE UPLOAD -->
+
+<!-- SCANNER -->
 <section id="scanner" class="scanner">
-    <h1>🥬 What's in Your Kitchen Today?</h1>
-    <p>Upload your vegetable photos and find delicious recipes!</p>
+
+    <h1>Vegetable Recipe Scanner</h1>
+
+    <p>Upload multiple vegetable photos and get separate recipes.</p>
 
     <div class="upload-box">
-        <div class="upload-intro">
-            <span class="camera-icon">📷</span>
-            <div>
-                <h2>Upload Vegetables<br>or Food Photo</h2>
-                <p>Let us find the best recipe for you!</p>
-            </div>
-        </div>
 
-        <label for="vegetableImage" class="drop-area">
-            <span>☁️</span>
-            <strong>Choose or Drop Images</strong>
-            <small>JPG, PNG and other image formats</small>
-            <input type="file" id="vegetableImage" accept="image/*" multiple>
-        </label>
+        <input type="file" id="vegetableImage"
+        accept="image/*" multiple>
 
-        <button onclick="findRecipe()" class="find-btn">✨ Find Recipes →</button>
+        <p class="upload-note">
+            Select as many photos as your device can handle.
+        </p>
 
-        <p class="upload-note">You can select multiple vegetable photos.</p>
         <p id="photoCount">No photos selected</p>
 
         <div id="previewContainer" class="preview-grid"></div>
 
         <div class="upload-buttons">
+
             <button onclick="findRecipe()">Find Recipe</button>
-            <button class="cancel-btn" onclick="cancelPhotos()">✕ Cancel Photos</button>
+
+            <button class="cancel-btn"
+            onclick="cancelPhotos()">Cancel Photos</button>
+
         </div>
+
     </div>
 
     <div id="recipeResult"></div>
+
 </section>
 
-<!-- FEATURES -->
-<section class="benefits">
-    <div><span>🌿</span><strong>100% Vegetarian</strong><small>No Non-Veg Content</small></div>
-    <div><span>⚡</span><strong>Easy & Quick Recipes</strong><small>Save Your Time</small></div>
-    <div><span>🧂</span><strong>Spice Suggestions</strong><small>Perfect Taste</small></div>
-    <div><span>👨‍🍳</span><strong>Healthy Food</strong><small>Healthy Life</small></div>
-</section>
 
-<!-- 10 POPULAR RECIPES -->
+<!-- POPULAR RECIPES -->
 <section id="popular" class="popular">
-    <div class="section-heading">
-        <p>EXPLORE OUR COLLECTION</p>
-        <h1>Popular <span>Recipes</span></h1>
-        <p>Discover tasty vegetarian dishes for every day!</p>
-    </div>
+
+    <h1>Popular Recipes</h1>
+
+    <p>Explore delicious vegetarian recipes.</p>
 
     <div class="recipe-grid">
 
         <div class="recipe-card">
-            <div class="card-image">
-                <img src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=600" alt="Paneer Tikka">
-                <span class="time-tag">⏱ 20 mins</span>
-                <span class="veg-tag">🌿 Veg</span>
-            </div>
-            <div class="card-content">
-                <h2>Paneer Tikka</h2>
-                <p>Spicy & Delicious</p>
-                <button onclick="showPopularRecipe('paneer')">View Recipe →</button>
-            </div>
+            <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600" alt="Salad">
+            <h2>Vegetable Salad</h2>
+            <button onclick="showPopularRecipe('salad')">View Recipe</button>
         </div>
 
         <div class="recipe-card">
-            <div class="card-image">
-                <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600" alt="Mix Veg Curry">
-                <span class="time-tag">⏱ 30 mins</span>
-                <span class="veg-tag">🌿 Veg</span>
-            </div>
-            <div class="card-content">
-                <h2>Mix Veg Curry</h2>
-                <p>Simple & Tasty</p>
-                <button onclick="showPopularRecipe('mixveg')">View Recipe →</button>
-            </div>
+            <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600" alt="Soup">
+            <h2>Vegetable Soup</h2>
+            <button onclick="showPopularRecipe('soup')">View Recipe</button>
         </div>
 
         <div class="recipe-card">
-            <div class="card-image">
-                <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600" alt="Aloo Paratha">
-                <span class="time-tag">⏱ 15 mins</span>
-                <span class="veg-tag">🌿 Veg</span>
-            </div>
-            <div class="card-content">
-                <h2>Aloo Paratha</h2>
-                <p>Healthy Breakfast</p>
-                <button onclick="showPopularRecipe('paratha')">View Recipe →</button>
-            </div>
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600" alt="Healthy bowl">
+            <h2>Healthy Bowl</h2>
+            <button onclick="showPopularRecipe('bowl')">View Recipe</button>
         </div>
 
         <div class="recipe-card">
-            <div class="card-image">
-                <img src="https://images.unsplash.com/photo-1596797038530-2c107229654b?w=600" alt="Veg Pulao">
-                <span class="time-tag">⏱ 25 mins</span>
-                <span class="veg-tag">🌿 Veg</span>
-            </div>
-            <div class="card-content">
-                <h2>Veg Pulao</h2>
-                <p>Quick & Easy</p>
-                <button onclick="showPopularRecipe('pulao')">View Recipe →</button>
-            </div>
+            <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=600" alt="Pasta">
+            <h2>Vegetable Pasta</h2>
+            <button onclick="showPopularRecipe('pasta')">View Recipe</button>
         </div>
 
         <div class="recipe-card">
-            <div class="card-image">
-                <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600" alt="Tomato Soup">
-                <span class="time-tag">⏱ 20 mins</span>
-                <span class="veg-tag">🌿 Veg</span>
-            </div>
-            <div class="card-content">
-                <h2>Tomato Soup</h2>
-                <p>Warm & Healthy</p>
-                <button onclick="showPopularRecipe('tomatosoup')">View Recipe →</button>
-            </div>
+            <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=600" alt="Potato">
+            <h2>Potato Sabzi</h2>
+            <button onclick="showPopularRecipe('potato')">View Recipe</button>
         </div>
 
         <div class="recipe-card">
-            <div class="card-image">
-                <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=600" alt="Palak Paneer">
-                <span class="time-tag">⏱ 25 mins</span>
-                <span class="veg-tag">🌿 Veg</span>
-            </div>
-            <div class="card-content">
-                <h2>Palak Paneer</h2>
-                <p>Rich & Healthy</p>
-                <button onclick="showPopularRecipe('palak')">View Recipe →</button>
-            </div>
+            <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600" alt="Fresh salad">
+            <h2>Fresh Salad</h2>
+            <button onclick="showPopularRecipe('fresh')">View Recipe</button>
         </div>
 
         <div class="recipe-card">
-            <div class="card-image">
-                <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=600" alt="Veg Sandwich">
-                <span class="time-tag">⏱ 15 mins</span>
-                <span class="veg-tag">🌿 Veg</span>
-            </div>
-            <div class="card-content">
-                <h2>Veg Sandwich</h2>
-                <p>Fresh & Crunchy</p>
-                <button onclick="showPopularRecipe('sandwich')">View Recipe →</button>
-            </div>
+            <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600" alt="Carrot">
+            <h2>Carrot Sabzi</h2>
+            <button onclick="showPopularRecipe('carrot')">View Recipe</button>
         </div>
 
         <div class="recipe-card">
-            <div class="card-image">
-                <img src="https://images.unsplash.com/photo-1630383249896-424e482df921?w=600" alt="Masala Dosa">
-                <span class="time-tag">⏱ 30 mins</span>
-                <span class="veg-tag">🌿 Veg</span>
-            </div>
-            <div class="card-content">
-                <h2>Masala Dosa</h2>
-                <p>South Indian Taste</p>
-                <button onclick="showPopularRecipe('dosa')">View Recipe →</button>
-            </div>
-        </div>
-
-        <div class="recipe-card">
-            <div class="card-image">
-                <img src="https://images.unsplash.com/photo-1582576163090-09d3b6b3d6c4?w=600" alt="Chole Masala">
-                <span class="time-tag">⏱ 35 mins</span>
-                <span class="veg-tag">🌿 Veg</span>
-            </div>
-            <div class="card-content">
-                <h2>Chole Masala</h2>
-                <p>Spicy & Delicious</p>
-                <button onclick="showPopularRecipe('chole')">View Recipe →</button>
-            </div>
-        </div>
-
-        <div class="recipe-card">
-            <div class="card-image">
-                <img src="https://images.unsplash.com/photo-1563379091339-03246963d96c?w=600" alt="Veg Biryani">
-                <span class="time-tag">⏱ 35 mins</span>
-                <span class="veg-tag">🌿 Veg</span>
-            </div>
-            <div class="card-content">
-                <h2>Veg Biryani</h2>
-                <p>Flavorful & Tasty</p>
-                <button onclick="showPopularRecipe('biryani')">View Recipe →</button>
-            </div>
+            <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600" alt="Spinach">
+            <h2>Palak Sabzi</h2>
+            <button onclick="showPopularRecipe('spinach')">View Recipe</button>
         </div>
 
     </div>
 
     <div id="popularResult"></div>
+
 </section>
+
 
 <!-- ABOUT -->
 <section id="about" class="about">
-    <div class="section-heading">
-        <p>ABOUT OUR WEBSITE</p>
-        <h1>Cook Smart, <span>Eat Healthy!</span></h1>
-    </div>
 
-    <p class="about-text">
+    <h1>About Smart Recipe</h1>
+
+    <p>
         Smart Recipe is a vegetarian recipe suggestion website.
-        Upload your vegetable photos and discover suitable recipes,
-        ingredients, spices and easy cooking steps.
-        Our goal is to make cooking simple, smart and enjoyable.
+        Upload vegetable photos and explore suitable recipes.
+        Our goal is to make cooking easy, simple and enjoyable.
     </p>
 
     <div class="features">
-        <div><h2>📷 Easy Upload</h2><p>Upload multiple vegetable photos.</p></div>
-        <div><h2>🍲 Recipe Ideas</h2><p>Discover vegetarian recipes.</p></div>
-        <div><h2>⏰ Save Time</h2><p>Find quick cooking ideas.</p></div>
+
+        <div>
+            <h2>📷 Easy Upload</h2>
+            <p>Upload multiple vegetable photos.</p>
+        </div>
+
+        <div>
+            <h2>🍲 Recipe Ideas</h2>
+            <p>Discover different vegetarian recipes.</p>
+        </div>
+
+        <div>
+            <h2>⏰ Save Time</h2>
+            <p>Find simple cooking ideas.</p>
+        </div>
+
     </div>
+
 </section>
+
 
 <!-- CONTACT -->
 <section id="contact" class="contact">
-    <div class="section-heading">
-        <p>WE WOULD LOVE TO HEAR FROM YOU</p>
-        <h1>Contact <span>Us</span></h1>
-    </div>
+
+    <h1>Contact Us</h1>
+
+    <p>Have any questions? Contact us.</p>
 
     <form id="contactForm">
+
         <input type="text" placeholder="Your Name" required>
+
         <input type="email" placeholder="Your Email" required>
+
         <textarea placeholder="Your Message" required></textarea>
-        <button type="submit">Send Message →</button>
+
+        <button type="submit">Submit</button>
+
     </form>
+
     <p id="contactMessage"></p>
+
 </section>
+
 
 <!-- FOOTER -->
 <footer>
-    <h2>🌿 Smart Recipe</h2>
-    <p>Good Food = Good Mood ♡</p>
-    <div class="footer-links">
-        <a href="#home">Home</a>
-        <a href="#popular">Recipes</a>
-        <a href="#about">About Us</a>
-        <a href="#contact">Contact</a>
-    </div>
+
+    <h2>🥗 Smart Recipe</h2>
+
+    <p>Make Cooking Easy and Enjoyable!</p>
+
     <p>© 2026 Smart Recipe. All Rights Reserved.</p>
+
 </footer>
 
 </div>
 
 <script src="script.js"></script>
+
 </body>
 </html>
