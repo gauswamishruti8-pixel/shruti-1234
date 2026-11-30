@@ -1,162 +1,94 @@
-/* GREEN LOGIN THEME */
+/* GREEN SMART RECIPE LOGIN */
 
-.auth-page {
+#loginPage {
     min-height: 100vh;
+    width: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 25px;
-    background: linear-gradient(135deg, #e4f8df, #b5e6a8);
+
+    background-image: url("green-login.png");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
-.login-container {
-    width: 900px;
-    max-width: 100%;
-    min-height: 480px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 30px;
-    padding: 35px;
-    border-radius: 25px;
-    background: linear-gradient(120deg, #d6f2ce, #f4fff0);
-    box-shadow: 0 10px 35px #245d2630;
+#loginPage .auth-box {
+    position: relative;
+    width: 45%;
+    height: 78vh;
+    max-width: 700px;
+    background: transparent;
+    box-shadow: none;
+    border-radius: 30px;
+    padding: 0;
 }
 
-/* LEFT SIDE */
+#loginPage .auth-box h1 {
+    display: none;
+}
 
-.login-left {
-    flex: 1;
+#loginPage .auth-box form {
+    position: absolute;
+    top: 36%;
+    left: 8%;
+    width: 84%;
+}
+
+#loginPage .auth-box input {
+    height: 55px;
+    margin: 10px 0;
+    border: 2px solid #dce9dc;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.95);
+    font-size: 16px;
+}
+
+#loginPage .auth-box button {
+    width: 100%;
+    height: 58px;
+    margin-top: 10px;
+    border-radius: 30px;
+    background: linear-gradient(90deg,#20c928,#079b25);
+    font-size: 20px;
+    font-weight: bold;
+}
+
+#loginPage .login-create {
+    position: absolute;
+    top: 83%;
+    width: 100%;
     text-align: center;
-    color: #176b35;
 }
 
-.login-left h1 {
-    font-size: 75px;
-    margin-bottom: 15px;
-}
-
-.login-left h2 {
-    font-size: 30px;
-    line-height: 1.5;
-    margin-bottom: 15px;
-}
-
-.login-left p {
+#loginPage .login-create a {
+    color: #08752b;
     font-size: 19px;
     font-weight: bold;
 }
 
-.vegetable-decoration {
-    font-size: 38px;
-    margin-top: 35px;
-}
-
-/* LOGIN CARD */
-
-.auth-box {
-    width: 380px;
-    max-width: 100%;
-    padding: 35px 28px;
-    background: white;
-    border-radius: 20px;
-    text-align: center;
-    box-shadow: 0 8px 25px #0002;
-}
-
-.auth-box h1 {
-    font-size: 45px;
-    color: #176b35;
-    margin-bottom: 5px;
-}
-
-.auth-box h2 {
-    color: #176b35;
-    font-size: 28px;
-    margin-bottom: 8px;
-}
-
-.auth-box p {
-    color: #555;
-    margin: 12px 0;
-    font-size: 14px;
-}
-
-.auth-box input {
-    width: 100%;
-    padding: 13px;
-    margin: 10px 0;
-    border: 1px solid #c9dfc7;
-    border-radius: 9px;
-    background: #f8fff6;
-    outline: none;
-}
-
-.auth-box input:focus {
-    border-color: #238442;
-}
-
-.auth-box button {
-    width: 100%;
-    margin-top: 12px;
-    padding: 13px;
-    background: linear-gradient(90deg, #36a94e, #168536);
-    color: white;
-    border: none;
-    border-radius: 9px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.auth-box button:hover {
-    background: #126b2c;
-}
-
-.auth-box a {
-    color: #168536;
-    font-weight: bold;
-    text-decoration: underline;
-}
-
-.or-text {
-    margin: 12px 0 !important;
-    color: #888 !important;
-}
-
-.signup-box {
-    margin: auto;
-}
-
-/* MOBILE DESIGN */
-
-@media(max-width: 700px) {
-
-    .login-container {
-        flex-direction: column;
-        padding: 22px 15px;
-        gap: 20px;
+/* MOBILE */
+@media(max-width:768px) {
+    #loginPage {
+        background-size: 100% 100%;
     }
 
-    .login-left h1 {
-        font-size: 45px;
+    #loginPage .auth-box {
+        width: 88%;
+        height: 78vh;
     }
 
-    .login-left h2 {
-        font-size: 23px;
+    #loginPage .auth-box input {
+        height: 42px;
+        font-size: 13px;
     }
 
-    .login-left p {
+    #loginPage .auth-box button {
+        height: 45px;
+        font-size: 16px;
+    }
+
+    #loginPage .login-create a {
         font-size: 15px;
-    }
-
-    .vegetable-decoration {
-        font-size: 28px;
-        margin-top: 15px;
-    }
-
-    .auth-box {
-        width: 100%;
-        padding: 25px 18px;
     }
 }
