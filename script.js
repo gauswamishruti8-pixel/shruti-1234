@@ -1,503 +1,281 @@
 
-const ADMIN_EMAIL = "admin@smartrecipe.com";
-const ADMIN_PASSWORD = "Admin123";
-
-// PAGE CONTROL
-function showPage(page) {
-  document.querySelectorAll(
-    "#loginPage, #signupPage, #homePage, #adminPage"
-  ).forEach(p => p.classList.add("hidden"));
-
-  document.getElementById(page).classList.remove("hidden");
-}
-
-// DEFAULT RECIPES
-const defaultRecipes = [
+const vegetables = [
   {
-    id: 1,
-    name: "Paneer Butter Masala",
-    category: "Lunch",
-    time: "30 min",
-    image: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600",
-    ingredients: ["Paneer", "Tomato", "Onion", "Butter", "Cream"],
-    steps: ["Chop onion and tomato.", "Prepare tomato gravy.", "Add butter and spices.", "Add paneer and cook for 10 minutes."]
+    name:"Tomato", emoji:"🍅",
+    image:"https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=500",
+    description:"Fresh and juicy"
   },
   {
-    id: 2,
-    name: "Veg Biryani",
-    category: "Lunch",
-    time: "40 min",
-    image: "https://images.unsplash.com/photo-1563379091339-03246963d96c?w=600",
-    ingredients: ["Rice", "Carrot", "Peas", "Beans", "Biryani Masala"],
-    steps: ["Wash the rice.", "Cook vegetables with spices.", "Add rice and water.", "Cook until ready."]
+    name:"Potato", emoji:"🥔",
+    image:"https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=500",
+    description:"Versatile vegetable"
   },
   {
-    id: 3,
-    name: "Masala Dosa",
-    category: "Breakfast",
-    time: "25 min",
-    image: "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=600",
-    ingredients: ["Dosa Batter", "Potato", "Onion", "Spices"],
-    steps: ["Prepare potato masala.", "Heat a pan.", "Spread dosa batter.", "Add masala and serve."]
+    name:"Carrot", emoji:"🥕",
+    image:"https://images.unsplash.com/photo-1445282768818-728615cc910a?w=500",
+    description:"Rich in goodness"
   },
   {
-    id: 4,
-    name: "Pav Bhaji",
-    category: "Snacks",
-    time: "35 min",
-    image: "https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=600",
-    ingredients: ["Potato", "Cauliflower", "Peas", "Tomato", "Butter"],
-    steps: ["Boil vegetables.", "Mash vegetables.", "Add masala.", "Cook and serve with pav."]
+    name:"Broccoli", emoji:"🥦",
+    image:"https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?w=500",
+    description:"Healthy and green"
   },
   {
-    id: 5,
-    name: "Mix Veg Curry",
-    category: "Dinner",
-    time: "30 min",
-    image: "https://images.unsplash.com/photo-1547592180-85f173990554?w=600",
-    ingredients: ["Carrot", "Beans", "Peas", "Tomato", "Onion"],
-    steps: ["Cut vegetables.", "Prepare gravy.", "Add vegetables.", "Cook until soft."]
+    name:"Onion", emoji:"🧅",
+    image:"https://images.unsplash.com/photo-1508747703725-719777637510?w=500",
+    description:"Perfect flavour"
+  },
+  {
+    name:"Spinach", emoji:"🥬",
+    image:"https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=500",
+    description:"Fresh leafy greens"
+  },
+  {
+    name:"Cauliflower", emoji:"🥦",
+    image:"https://images.unsplash.com/photo-1568584711075-3d021a7c3ca3?w=500",
+    description:"Delicious and fresh"
+  },
+  {
+    name:"Capsicum", emoji:"🫑",
+    image:"https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?w=500",
+    description:"Colourful and crunchy"
+  },
+  {
+    name:"Cucumber", emoji:"🥒",
+    image:"https://images.unsplash.com/photo-1604977042946-1eecc30f269e?w=500",
+    description:"Cool and refreshing"
+  },
+  {
+    name:"Eggplant", emoji:"🍆",
+    image:"https://images.unsplash.com/photo-1655727733568-efb5c8b7a5f0?w=500",
+    description:"Rich and flavourful"
+  },
+  {
+    name:"Mushroom", emoji:"🍄",
+    image:"https://images.unsplash.com/photo-1504545102780-26774c1bb073?w=500",
+    description:"Delicious and earthy"
+  },
+  {
+    name:"Peas", emoji:"🫛",
+    image:"https://images.unsplash.com/photo-1587486913049-53fc88980cfc?w=500",
+    description:"Small and nutritious"
   }
 ];
 
-let recipes = JSON.parse(localStorage.getItem("recipes"));
+const recipes = [
+  {
+    id:1, name:"Tomato Paneer Curry", vegetable:"Tomato",
+    time:"25 min", difficulty:"Easy",
+    image:"https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=700",
+    ingredients:["3 fresh tomatoes","150g paneer","1 onion","1 tsp ginger garlic paste","Spices","Fresh cream"],
+    steps:["Chop tomatoes and onions.","Heat oil and saute onions.","Add ginger garlic paste and spices.","Add tomato puree and cook well.","Add paneer cubes and cream.","Cook for 5 minutes and serve hot."]
+  },
+  {
+    id:2, name:"Crispy Potato Masala", vegetable:"Potato",
+    time:"30 min", difficulty:"Easy",
+    image:"https://images.unsplash.com/photo-1518013431117-eb1465fa5752?w=700",
+    ingredients:["3 potatoes","1 onion","Turmeric","Red chilli powder","Coriander","Salt"],
+    steps:["Boil and cut potatoes.","Heat oil in a pan.","Add onions and spices.","Add potato pieces.","Mix and cook until crispy.","Garnish with coriander."]
+  },
+  {
+    id:3, name:"Carrot Halwa", vegetable:"Carrot",
+    time:"40 min", difficulty:"Medium",
+    image:"https://images.unsplash.com/photo-1605197161470-5d4b5c4d6e1b?w=700",
+    ingredients:["4 grated carrots","500ml milk","Sugar","Ghee","Cardamom","Cashews"],
+    steps:["Grate fresh carrots.","Heat ghee and cook carrots.","Add milk and simmer.","Add sugar and cardamom.","Cook until thick.","Garnish with cashews."]
+  },
+  {
+    id:4, name:"Broccoli Stir Fry", vegetable:"Broccoli",
+    time:"15 min", difficulty:"Easy",
+    image:"https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?w=700",
+    ingredients:["1 broccoli","Garlic","Olive oil","Black pepper","Salt","Lemon juice"],
+    steps:["Cut broccoli into florets.","Heat olive oil.","Add chopped garlic.","Add broccoli and stir fry.","Season with salt and pepper.","Finish with lemon juice."]
+  },
+  {
+    id:5, name:"Onion Pakora", vegetable:"Onion",
+    time:"20 min", difficulty:"Easy",
+    image:"https://images.unsplash.com/photo-1601050690597-df0568f70950?w=700",
+    ingredients:["2 onions","1 cup gram flour","Green chillies","Carom seeds","Salt","Oil"],
+    steps:["Slice onions thinly.","Mix gram flour and spices.","Add onions and mix.","Heat oil in a pan.","Drop small portions into hot oil.","Fry until golden and crispy."]
+  },
+  {
+    id:6, name:"Palak Paneer", vegetable:"Spinach",
+    time:"30 min", difficulty:"Medium",
+    image:"https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=700",
+    ingredients:["2 cups spinach","150g paneer","1 onion","Tomatoes","Ginger garlic","Spices"],
+    steps:["Wash and blanch spinach.","Blend into a smooth puree.","Saute onions and tomatoes.","Add spices and spinach puree.","Add paneer cubes.","Simmer and serve."]
+  },
+  {
+    id:7, name:"Gobi Manchurian", vegetable:"Cauliflower",
+    time:"35 min", difficulty:"Medium",
+    image:"https://images.unsplash.com/photo-1568584711075-3d021a7c3ca3?w=700",
+    ingredients:["1 cauliflower","Corn flour","All purpose flour","Garlic","Soy sauce","Capsicum"],
+    steps:["Cut cauliflower into florets.","Prepare flour batter.","Coat florets and fry.","Saute garlic and capsicum.","Add sauces.","Mix fried cauliflower with sauce."]
+  },
+  {
+    id:8, name:"Stuffed Capsicum", vegetable:"Capsicum",
+    time:"35 min", difficulty:"Medium",
+    image:"https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?w=700",
+    ingredients:["3 capsicums","Boiled potatoes","Peas","Spices","Coriander","Oil"],
+    steps:["Cut the tops of capsicums.","Prepare potato and pea filling.","Add spices and coriander.","Stuff capsicums.","Cook in a covered pan.","Serve warm."]
+  },
+  {
+    id:9, name:"Fresh Cucumber Salad", vegetable:"Cucumber",
+    time:"10 min", difficulty:"Easy",
+    image:"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=700",
+    ingredients:["2 cucumbers","1 tomato","1 onion","Lemon juice","Black pepper","Salt"],
+    steps:["Wash all vegetables.","Cut into small pieces.","Mix cucumber, tomato and onion.","Add lemon juice.","Season with salt and pepper.","Serve fresh."]
+  },
+  {
+    id:10, name:"Baingan Bharta", vegetable:"Eggplant",
+    time:"35 min", difficulty:"Medium",
+    image:"https://images.unsplash.com/photo-1655727733568-efb5c8b7a5f0?w=700",
+    ingredients:["2 eggplants","2 tomatoes","1 onion","Garlic","Green chilli","Spices"],
+    steps:["Roast eggplants until soft.","Peel and mash them.","Saute onions and garlic.","Add tomatoes and spices.","Add mashed eggplant.","Cook well and garnish."]
+  },
+  {
+    id:11, name:"Mushroom Masala", vegetable:"Mushroom",
+    time:"25 min", difficulty:"Easy",
+    image:"https://images.unsplash.com/photo-1504545102780-26774c1bb073?w=700",
+    ingredients:["200g mushrooms","1 onion","2 tomatoes","Ginger garlic","Spices","Coriander"],
+    steps:["Clean and slice mushrooms.","Saute onion in oil.","Add ginger garlic paste.","Add tomato puree and spices.","Add mushrooms.","Cook until tender."]
+  },
+  {
+    id:12, name:"Green Peas Pulao", vegetable:"Peas",
+    time:"25 min", difficulty:"Easy",
+    image:"https://images.unsplash.com/photo-1512058564366-18510be2db19?w=700",
+    ingredients:["1 cup rice","1 cup green peas","Onion","Cumin","Garam masala","Salt"],
+    steps:["Wash and soak rice.","Heat oil and add cumin.","Add onions and peas.","Add spices and rice.","Add water and cook.","Serve with raita."]
+  }
+];
 
-if (!Array.isArray(recipes)) {
-  recipes = defaultRecipes;
-  saveRecipes();
+// AUTHENTICATION
+
+function getUsers() {
+  return JSON.parse(localStorage.getItem("vv_users") || "[]");
 }
 
-let favorites = JSON.parse(
-  localStorage.getItem("favorites") || "[]"
-);
-
-let currentCategory = "All";
-let currentUser = null;
-
-// SAVE RECIPES
-function saveRecipes() {
-  localStorage.setItem("recipes", JSON.stringify(recipes));
+function showAuth(type) {
+  document.getElementById("loginForm").classList.toggle("hidden",type !== "login");
+  document.getElementById("signupForm").classList.toggle("hidden",type !== "signup");
+  document.getElementById("loginTab").classList.toggle("active",type === "login");
+  document.getElementById("signupTab").classList.toggle("active",type === "signup");
+  document.getElementById("authMessage").textContent = "";
 }
 
-// CREATE ACCOUNT
-document.getElementById("signupForm")
-.addEventListener("submit", function(e) {
-  e.preventDefault();
+function signup(event) {
+  event.preventDefault();
 
-  const name = signupName.value.trim();
-  const email = signupEmail.value.trim().toLowerCase();
-  const password = signupPassword.value;
+  const name = document.getElementById("signupName").value.trim();
+  const email = document.getElementById("signupEmail").value.trim().toLowerCase();
+  const password = document.getElementById("signupPassword").value;
 
-  let users = JSON.parse(
-    localStorage.getItem("users") || "[]"
-  );
+  const users = getUsers();
 
-  if (email === ADMIN_EMAIL) {
-    alert("This email is reserved for admin.");
+  if(users.some(user => user.email === email)) {
+    document.getElementById("authMessage").textContent =
+      "This email is already registered!";
     return;
   }
 
-  if (users.some(u => u.email === email)) {
-    alert("Email already registered!");
-    return;
-  }
+  users.push({name,email,password});
+  localStorage.setItem("vv_users",JSON.stringify(users));
 
-  users.push({name, email, password});
+  document.getElementById("authMessage").style.color = "green";
+  document.getElementById("authMessage").textContent =
+    "Account created successfully! Please login.";
 
-  localStorage.setItem("users", JSON.stringify(users));
-
-  alert("Account Created Successfully!");
-
-  this.reset();
-  showPage("loginPage");
-});
-
-// LOGIN
-document.getElementById("loginForm")
-.addEventListener("submit", function(e) {
-  e.preventDefault();
-
-  const email = loginEmail.value.trim().toLowerCase();
-  const password = loginPassword.value;
-
-  // ADMIN LOGIN
-  if (email === ADMIN_EMAIL &&
-      password === ADMIN_PASSWORD) {
-
-    currentUser = {
-      name: "Admin",
-      email: email,
-      role: "admin"
-    };
-
-    sessionStorage.setItem(
-      "currentUser",
-      JSON.stringify(currentUser)
-    );
-
-    openAdmin();
-    return;
-  }
-
-  // USER LOGIN
-  const users = JSON.parse(
-    localStorage.getItem("users") || "[]"
-  );
-
-  const user = users.find(
-    u => u.email === email && u.password === password
-  );
-
-  if (!user) {
-    alert("Invalid Email or Password!");
-    return;
-  }
-
-  currentUser = {
-    name: user.name,
-    email: user.email,
-    role: "user"
-  };
-
-  sessionStorage.setItem(
-    "currentUser",
-    JSON.stringify(currentUser)
-  );
-
-  showHome();
-});
-
-// HOME PAGE
-function showHome() {
-  if (!currentUser) return;
-
-  showPage("homePage");
-
-  document.getElementById("welcome").textContent =
-    "Welcome, " + currentUser.name;
-
-  document.getElementById("adminButton")
-    .classList.toggle(
-      "hidden",
-      currentUser.role !== "admin"
-    );
-
-  renderRecipes();
+  document.querySelector("#signupForm form").reset();
+  setTimeout(() => showAuth("login"),1200);
 }
 
-// ADMIN ACCESS
-function openAdmin() {
-  if (!currentUser || currentUser.role !== "admin") {
-    alert("Admin access only!");
+function login(event) {
+  event.preventDefault();
+
+  const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+  const password = document.getElementById("loginPassword").value;
+
+  const user = getUsers().find(
+    item => item.email === email && item.password === password
+  );
+
+  if(!user) {
+    document.getElementById("authMessage").textContent =
+      "Invalid email or password!";
     return;
   }
 
-  showPage("adminPage");
-  renderAdminRecipes();
+  localStorage.setItem("vv_currentUser",JSON.stringify({
+    name:user.name,
+    email:user.email
+  }));
+
+  openApp(user.name);
 }
 
-// LOGOUT
+function openApp(name) {
+  document.getElementById("authPage").classList.add("hidden");
+  document.getElementById("appPage").classList.remove("hidden");
+
+  document.getElementById("welcomeName").textContent =
+    "Hello, " + name + "! 👋";
+  document.getElementById("profileName").textContent = name;
+
+  renderHome();
+}
+
 function logout() {
-  currentUser = null;
-  sessionStorage.removeItem("currentUser");
-  showPage("loginPage");
+  localStorage.removeItem("vv_currentUser");
+  document.getElementById("appPage").classList.add("hidden");
+  document.getElementById("authPage").classList.remove("hidden");
+  document.getElementById("loginEmail").value = "";
+  document.getElementById("loginPassword").value = "";
 }
 
-// THEME CHANGE
-function changeTheme(theme) {
-  document.body.className =
-    theme === "purple" ? "" : theme;
+// NAVIGATION
 
-  localStorage.setItem("theme", theme);
-}
+const sections = [
+  "homeSection",
+  "vegetablesSection",
+  "recipesSection",
+  "selectedSection",
+  "favoritesSection"
+];
 
-// CATEGORY FILTER
-function filterCategory(category, button) {
-  currentCategory = category;
-
-  document.querySelectorAll(".categories button")
-    .forEach(btn => btn.classList.remove("active"));
-
-  button.classList.add("active");
-
-  renderRecipes();
-}
-
-// RENDER RECIPES
-function renderRecipes() {
-  const grid = document.getElementById("recipeGrid");
-  const search = document.getElementById("searchInput")
-    .value.toLowerCase();
-
-  const filtered = recipes.filter(recipe => {
-    const matchesSearch =
-      recipe.name.toLowerCase().includes(search);
-
-    const matchesCategory =
-      currentCategory === "All" ||
-      (currentCategory === "Favorites"
-        ? favorites.includes(recipe.id)
-        : recipe.category === currentCategory);
-
-    return matchesSearch && matchesCategory;
-  });
-
-  grid.innerHTML = "";
-
-  if (filtered.length === 0) {
-    grid.textContent = "No Recipes Found!";
-    return;
-  }
-
-  filtered.forEach(recipe => {
-    const card = document.createElement("div");
-    card.className = "recipe-card";
-
-    const img = document.createElement("img");
-    img.src = recipe.image ||
-      "https://placehold.co/600x400?text=Veg+Recipe";
-    img.alt = recipe.name;
-    img.onerror = () => {
-      img.src = "https://placehold.co/600x400?text=Recipe";
-    };
-
-    const info = document.createElement("div");
-    info.className = "recipe-info";
-
-    const title = document.createElement("h3");
-    title.textContent = recipe.name;
-
-    const details = document.createElement("p");
-    details.textContent =
-      recipe.category + " | " + recipe.time;
-
-    const actions = document.createElement("div");
-    actions.className = "recipe-actions";
-
-    const view = document.createElement("button");
-    view.textContent = "View Recipe";
-    view.onclick = () => openRecipe(recipe.id);
-
-    const fav = document.createElement("button");
-    fav.className = "fav";
-    fav.textContent =
-      favorites.includes(recipe.id) ? "❤️" : "♡";
-    fav.onclick = () => toggleFavorite(recipe.id);
-
-    actions.append(view, fav);
-    info.append(title, details, actions);
-    card.append(img, info);
-
-    grid.appendChild(card);
-  });
-}
-
-// FAVORITES
-function toggleFavorite(id) {
-  if (favorites.includes(id)) {
-    favorites = favorites.filter(x => x !== id);
-  } else {
-    favorites.push(id);
-  }
-
-  localStorage.setItem(
-    "favorites",
-    JSON.stringify(favorites)
+function navigate(page,button) {
+  sections.forEach(id =>
+    document.getElementById(id).classList.add("hidden")
   );
 
-  renderRecipes();
-}
-
-// RECIPE DETAILS
-function openRecipe(id) {
-  const recipe = recipes.find(r => r.id === id);
-  if (!recipe) return;
-
-  const box = document.getElementById("modalDetails");
-  box.innerHTML = "";
-
-  const title = document.createElement("h2");
-  title.textContent = recipe.name;
-
-  const img = document.createElement("img");
-  img.src = recipe.image ||
-    "https://placehold.co/600x400?text=Recipe";
-  img.onerror = () => {
-    img.src = "https://placehold.co/600x400?text=Recipe";
+  const sectionMap = {
+    home:"homeSection",
+    vegetables:"vegetablesSection",
+    recipes:"recipesSection",
+    selected:"selectedSection",
+    favorites:"favoritesSection"
   };
 
-  const time = document.createElement("p");
-  time.textContent = "Cooking Time: " + recipe.time;
+  document.getElementById(sectionMap[page]).classList.remove("hidden");
 
-  const h1 = document.createElement("h3");
-  h1.textContent = "Ingredients";
-
-  const ul = document.createElement("ul");
-
-  recipe.ingredients.forEach(item => {
-    const li = document.createElement("li");
-    li.textContent = item;
-    ul.appendChild(li);
-  });
-
-  const h2 = document.createElement("h3");
-  h2.textContent = "Cooking Instructions";
-
-  const ol = document.createElement("ol");
-
-  recipe.steps.forEach(item => {
-    const li = document.createElement("li");
-    li.textContent = item;
-    ol.appendChild(li);
-  });
-
-  box.append(title, img, time, h1, ul, h2, ol);
-
-  document.getElementById("recipeModal")
-    .classList.remove("hidden");
-}
-
-function closeModal() {
-  document.getElementById("recipeModal")
-    .classList.add("hidden");
-}
-
-// ADMIN: ADD NEW RECIPE
-document.getElementById("recipeForm")
-.addEventListener("submit", function(e) {
-  e.preventDefault();
-
-  if (!currentUser || currentUser.role !== "admin") {
-    alert("Admin access only!");
-    return;
-  }
-
-  const name = recipeName.value.trim();
-  const category = recipeCategory.value;
-  const time = recipeTime.value.trim();
-  const image = recipeImage.value.trim();
-
-  const ingredients = recipeIngredients.value
-    .split(",")
-    .map(x => x.trim())
-    .filter(Boolean);
-
-  const steps = recipeSteps.value
-    .split("\n")
-    .map(x => x.trim())
-    .filter(Boolean);
-
-  if (!name || !category || !time ||
-      ingredients.length === 0 || steps.length === 0) {
-    alert("Please fill all required fields!");
-    return;
-  }
-
-  recipes.push({
-    id: Date.now(),
-    name,
-    category,
-    time,
-    image: image || "https://placehold.co/600x400?text=Recipe",
-    ingredients,
-    steps
-  });
-
-  saveRecipes();
-
-  alert("New Recipe Added Successfully!");
-
-  this.reset();
-  renderAdminRecipes();
-});
-
-// ADMIN: SHOW RECIPE LIST
-function renderAdminRecipes() {
-  const list = document.getElementById("adminRecipeList");
-  list.innerHTML = "";
-
-  if (recipes.length === 0) {
-    list.textContent = "No Recipes Available";
-    return;
-  }
-
-  recipes.forEach(recipe => {
-    const item = document.createElement("div");
-    item.className = "admin-item";
-
-    const title = document.createElement("h3");
-    title.textContent = recipe.name;
-
-    const category = document.createElement("p");
-    category.textContent = recipe.category;
-
-    const time = document.createElement("p");
-    time.textContent = recipe.time;
-
-    const del = document.createElement("button");
-    del.className = "delete-btn";
-    del.textContent = "Delete Recipe";
-
-    del.onclick = () => deleteRecipe(recipe.id);
-
-    item.append(title, category, time, del);
-    list.appendChild(item);
-  });
-}
-
-// ADMIN: DELETE RECIPE
-function deleteRecipe(id) {
-  if (!currentUser || currentUser.role !== "admin") {
-    alert("Admin access only!");
-    return;
-  }
-
-  if (!confirm("Are you sure you want to delete this recipe?")) {
-    return;
-  }
-
-  recipes = recipes.filter(r => r.id !== id);
-  favorites = favorites.filter(x => x !== id);
-
-  saveRecipes();
-
-  localStorage.setItem(
-    "favorites",
-    JSON.stringify(favorites)
+  document.querySelectorAll(".nav").forEach(nav =>
+    nav.classList.remove("active")
   );
 
-  renderAdminRecipes();
-  renderRecipes();
+  if(button) button.classList.add("active");
 
-  alert("Recipe Deleted Successfully!");
+  if(page === "vegetables") renderVegetables();
+  if(page === "recipes") renderRecipes();
+  if(page === "favorites") renderFavorites();
+
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
-// CLOSE MODAL ON BACKGROUND CLICK
-document.getElementById("recipeModal")
-.addEventListener("click", function(e) {
-  if (e.target === this) closeModal();
-});
+// VEGETABLES
 
-// RESTORE SESSION
-const savedUser = sessionStorage.getItem("currentUser");
-
-if (savedUser) {
-  try {
-    currentUser = JSON.parse(savedUser);
-
-    if (currentUser.role === "admin") {
-      openAdmin();
-    } else if (currentUser.role === "user") {
-      showHome();
-    } else {
-      logout();
-    }
-  } catch {
-    logout();
-  }
-} else {
-  showPage("loginPage");
+function renderHome() {
+  renderVegetableCards("homeVegetables",6);
+  document.getElementById("homeRecipes").innerHTML =
+    recipes.slice(0,3).map(recipeCard).join("");
 }
 
-// RESTORE THEME
-changeTheme(localStorage.getItem("theme") || "purple");
+function
