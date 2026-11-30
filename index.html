@@ -1,163 +1,24 @@
+<!-- GREEN LOGIN PAGE -->
+<section id="loginPage" class="auth-page">
+    <div class="auth-box">
 
-/* GREEN LOGIN THEME */
+        <h1>🥗 Smart Recipe</h1>
 
-.auth-page {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 25px;
-    background: linear-gradient(135deg, #e4f8df, #b5e6a8);
-}
+        <form id="loginForm">
+            <input type="email" id="loginEmail"
+                   placeholder="Enter Email" required>
 
-.login-container {
-    width: 900px;
-    max-width: 100%;
-    min-height: 480px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 30px;
-    padding: 35px;
-    border-radius: 25px;
-    background: linear-gradient(120deg, #d6f2ce, #f4fff0);
-    box-shadow: 0 10px 35px #245d2630;
-}
+            <input type="password" id="loginPassword"
+                   placeholder="Enter Password" required>
 
-/* LEFT SIDE */
+            <button type="submit">➜ Sign In</button>
+        </form>
 
-.login-left {
-    flex: 1;
-    text-align: center;
-    color: #176b35;
-}
+        <p class="login-create">
+            <a href="#" onclick="showPage('signupPage')">
+                Create Account
+            </a>
+        </p>
 
-.login-left h1 {
-    font-size: 75px;
-    margin-bottom: 15px;
-}
-
-.login-left h2 {
-    font-size: 30px;
-    line-height: 1.5;
-    margin-bottom: 15px;
-}
-
-.login-left p {
-    font-size: 19px;
-    font-weight: bold;
-}
-
-.vegetable-decoration {
-    font-size: 38px;
-    margin-top: 35px;
-}
-
-/* LOGIN CARD */
-
-.auth-box {
-    width: 380px;
-    max-width: 100%;
-    padding: 35px 28px;
-    background: white;
-    border-radius: 20px;
-    text-align: center;
-    box-shadow: 0 8px 25px #0002;
-}
-
-.auth-box h1 {
-    font-size: 45px;
-    color: #176b35;
-    margin-bottom: 5px;
-}
-
-.auth-box h2 {
-    color: #176b35;
-    font-size: 28px;
-    margin-bottom: 8px;
-}
-
-.auth-box p {
-    color: #555;
-    margin: 12px 0;
-    font-size: 14px;
-}
-
-.auth-box input {
-    width: 100%;
-    padding: 13px;
-    margin: 10px 0;
-    border: 1px solid #c9dfc7;
-    border-radius: 9px;
-    background: #f8fff6;
-    outline: none;
-}
-
-.auth-box input:focus {
-    border-color: #238442;
-}
-
-.auth-box button {
-    width: 100%;
-    margin-top: 12px;
-    padding: 13px;
-    background: linear-gradient(90deg, #36a94e, #168536);
-    color: white;
-    border: none;
-    border-radius: 9px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.auth-box button:hover {
-    background: #126b2c;
-}
-
-.auth-box a {
-    color: #168536;
-    font-weight: bold;
-    text-decoration: underline;
-}
-
-.or-text {
-    margin: 12px 0 !important;
-    color: #888 !important;
-}
-
-.signup-box {
-    margin: auto;
-}
-
-/* MOBILE DESIGN */
-
-@media(max-width: 700px) {
-
-    .login-container {
-        flex-direction: column;
-        padding: 22px 15px;
-        gap: 20px;
-    }
-
-    .login-left h1 {
-        font-size: 45px;
-    }
-
-    .login-left h2 {
-        font-size: 23px;
-    }
-
-    .login-left p {
-        font-size: 15px;
-    }
-
-    .vegetable-decoration {
-        font-size: 28px;
-        margin-top: 15px;
-    }
-
-    .auth-box {
-        width: 100%;
-        padding: 25px 18px;
-    }
-}
+    </div>
+</section>
