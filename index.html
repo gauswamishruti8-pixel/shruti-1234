@@ -4,187 +4,40 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VeggieVerse | Smart Kitchen</title>
+  <title>Smart Recipe Hub</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 
-<!-- LOGIN PAGE -->
-<section id="authPage" class="auth-page">
-  <div class="auth-left">
-    <div class="logo">🌿 VeggieVerse</div>
-    <div class="auth-hero">
-      <span class="eyebrow">WELCOME TO SMART KITCHEN</span>
-      <h1>Fresh food.<br>Happy <em>life.</em></h1>
-      <p>Discover amazing vegetarian recipes with the ingredients you already love.</p>
-      <div class="food-icons">🥑 🥦 🥕 🍅 🥬</div>
-    </div>
-    <p class="left-bottom">Made with 💚 for food lovers.</p>
-  </div>
+<header>
+  <h1>🍽️ Smart Recipe Hub</h1>
+  <p>Discover Your Favourite Food!</p>
+  <input type="text" id="search" placeholder="Search recipes...">
+</header>
 
-  <div class="auth-right">
-    <div class="auth-card">
-      <div class="mobile-logo">🌿 VeggieVerse</div>
-      <div class="auth-tabs">
-        <button id="loginTab" class="active" onclick="showAuth('login')">Login</button>
-        <button id="signupTab" onclick="showAuth('signup')">Sign Up</button>
-      </div>
+<nav>
+  <button onclick="filterRecipes('All')">All</button>
+  <button onclick="filterRecipes('Breakfast')">Breakfast</button>
+  <button onclick="filterRecipes('Lunch')">Lunch</button>
+  <button onclick="filterRecipes('Dinner')">Dinner</button>
+  <button onclick="filterRecipes('Dessert')">Dessert</button>
+</nav>
 
-      <div id="loginForm">
-        <span class="eyebrow">WELCOME BACK</span>
-        <h2>Let's cook something!</h2>
-        <p class="muted">Login to explore your smart kitchen.</p>
-        <form onsubmit="login(event)">
-          <label>Email Address</label>
-          <input id="loginEmail" type="email" placeholder="you@example.com" required>
-          <label>Password</label>
-          <input id="loginPassword" type="password" placeholder="Enter password" required>
-          <button class="main-btn">Login to VeggieVerse →</button>
-        </form>
-        <p class="switch">Don't have an account? <a onclick="showAuth('signup')">Create account</a></p>
-      </div>
-
-      <div id="signupForm" class="hidden">
-        <span class="eyebrow">JOIN OUR FAMILY</span>
-        <h2>Create your account!</h2>
-        <p class="muted">Start your delicious journey today.</p>
-        <form onsubmit="signup(event)">
-          <label>Your Name</label>
-          <input id="signupName" placeholder="Enter your name" required>
-          <label>Email Address</label>
-          <input id="signupEmail" type="email" placeholder="you@example.com" required>
-          <label>Password</label>
-          <input id="signupPassword" type="password" minlength="6" placeholder="Minimum 6 characters" required>
-          <button class="main-btn">Create My Account →</button>
-        </form>
-        <p class="switch">Already a member? <a onclick="showAuth('login')">Login</a></p>
-      </div>
-      <p id="authMessage" class="message"></p>
-      <p class="demo-note">Demo app · Account stored in this browser</p>
-    </div>
-  </div>
-</section>
-
-<!-- MAIN APPLICATION -->
-<main id="appPage" class="hidden">
-
-  <aside class="sidebar">
-    <div class="logo">🌿 VeggieVerse</div>
-    <p class="nav-title">MAIN MENU</p>
-    <button class="nav active" onclick="navigate('home',this)">⌂ <span>Home</span></button>
-    <button class="nav" onclick="navigate('vegetables',this)">🥦 <span>Vegetables</span></button>
-    <button class="nav" onclick="navigate('recipes',this)">🍲 <span>All Recipes</span></button>
-    <button class="nav" onclick="navigate('favorites',this)">♡ <span>Favorites</span></button>
-
-    <div class="sidebar-bottom">
-      <div class="side-card">
-        🥗
-        <h3>Eat fresh, live well!</h3>
-        <p>Healthy cooking starts here.</p>
-      </div>
-      <button class="nav" onclick="logout()">↪ <span>Logout</span></button>
-    </div>
-  </aside>
-
-  <div class="main-content">
-    <header class="topbar">
-      <div>
-        <span class="eyebrow">YOUR PERSONAL SMART KITCHEN</span>
-        <h3 id="welcomeName">Hello, Food Lover! 👋</h3>
-      </div>
-      <div class="profile">👤 <span id="profileName">Guest</span></div>
-    </header>
-
-    <!-- HOME -->
-    <section id="homeSection">
-      <div class="hero">
-        <div class="hero-content">
-          <span class="eyebrow">COOK HEALTHY. LIVE HAPPY.</span>
-          <h1>Discover the art of <em>vegetarian cooking.</em></h1>
-          <p>Choose your favourite vegetables and let us find something delicious for you.</p>
-          <button class="main-btn hero-btn" onclick="navigate('vegetables')">Explore Vegetables →</button>
-        </div>
-        <div class="hero-photo">
-          <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=900" alt="Fresh vegetable salad">
-        </div>
-      </div>
-
-      <div class="section-heading">
-        <div>
-          <span class="eyebrow">EXPLORE INGREDIENTS</span>
-          <h2>What would you like to cook?</h2>
-        </div>
-        <button class="text-btn" onclick="navigate('vegetables')">View all →</button>
-      </div>
-      <div id="homeVegetables" class="vegetable-grid"></div>
-
-      <div class="section-heading">
-        <div>
-          <span class="eyebrow">CHEF'S SPECIAL</span>
-          <h2>Popular Recipes</h2>
-        </div>
-        <button class="text-btn" onclick="navigate('recipes')">View all →</button>
-      </div>
-      <div id="homeRecipes" class="recipe-grid"></div>
-    </section>
-
-    <!-- VEGETABLES -->
-    <section id="vegetablesSection" class="hidden">
-      <div class="page-heading">
-        <span class="eyebrow">FRESH INGREDIENTS</span>
-        <h1>Vegetable Explorer 🥦</h1>
-        <p>Click any vegetable to discover its delicious recipes.</p>
-      </div>
-      <input id="vegetableSearch" class="search-input" placeholder="🔍 Search vegetables..." oninput="renderVegetables()">
-      <div id="vegetableGrid" class="vegetable-grid"></div>
-    </section>
-
-    <!-- RECIPES -->
-    <section id="recipesSection" class="hidden">
-      <div class="page-heading">
-        <span class="eyebrow">YOUR RECIPE COLLECTION</span>
-        <h1>All Recipes 🍲</h1>
-        <p>Explore delicious dishes for every mood.</p>
-      </div>
-      <input id="recipeSearch" class="search-input" placeholder="🔍 Search recipes..." oninput="renderRecipes()">
-      <div id="recipeGrid" class="recipe-grid"></div>
-    </section>
-
-    <!-- SELECTED VEGETABLE -->
-    <section id="selectedSection" class="hidden">
-      <button class="back-btn" onclick="navigate('vegetables')">← Back to vegetables</button>
-      <div class="page-heading">
-        <span class="eyebrow">MADE WITH FRESH INGREDIENTS</span>
-        <h1 id="selectedTitle">Recipes</h1>
-        <p>Delicious dishes made with your favourite vegetable.</p>
-      </div>
-      <div id="selectedRecipes" class="recipe-grid"></div>
-    </section>
-
-    <!-- FAVORITES -->
-    <section id="favoritesSection" class="hidden">
-      <div class="page-heading">
-        <span class="eyebrow">SAVED WITH LOVE</span>
-        <h1>My Favorites ♡</h1>
-        <p>Your favourite dishes, all in one place.</p>
-      </div>
-      <div id="favoriteGrid" class="recipe-grid"></div>
-    </section>
-
-    <footer>Made with 💚 for food lovers | VeggieVerse Smart Kitchen</footer>
-  </div>
+<main>
+  <h2>Explore Delicious Recipes ❤️</h2>
+  <div id="recipeList" class="recipes"></div>
 </main>
 
-<!-- RECIPE DETAILS -->
-<div id="recipeModal" class="modal hidden">
-  <div class="modal-backdrop" onclick="closeRecipe()"></div>
-  <div class="recipe-modal">
-    <button class="close-btn" onclick="closeRecipe()">✕</button>
+<div id="recipeModal" class="modal">
+  <div class="modal-content">
+    <button class="close" onclick="closeRecipe()">✖</button>
     <div id="recipeDetails"></div>
   </div>
 </div>
+
+<footer>
+  <p>Made with ❤️ Smart Recipe Hub</p>
+</footer>
 
 <script src="script.js"></script>
 </body>
