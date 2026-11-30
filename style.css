@@ -15,70 +15,119 @@ body {
     display: none !important;
 }
 
-/* LOGIN */
+/* GREEN LOGIN AND SIGNUP */
 
 .auth-page {
     min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    background: linear-gradient(135deg, lightpink, #7ad47c);
+    position: relative;
+    overflow: hidden;
+    padding: 25px;
+
+    background:
+        radial-gradient(circle at 10% 15%, #d5f5c9, transparent 30%),
+        radial-gradient(circle at 90% 85%, #c4e9ad, transparent 35%),
+        linear-gradient(135deg, #e8f8df, #c9edbd, #f4fff0);
 }
 
 .auth-box {
-    background: #d4b1b6;
-    width: 350px;
-    max-width: 90%;
-    padding: 28px;
-    border-radius: 15px;
+    background: rgba(255,255,255,0.96);
+    width: 370px;
+    max-width: 100%;
+    padding: 35px 30px;
+    border-radius: 22px;
     text-align: center;
-    box-shadow: 0 5px 25px #0003;
+    box-shadow: 0 12px 35px rgba(39,100,42,0.18);
+    border: 1px solid #d9efd1;
+    position: relative;
+    z-index: 2;
 }
 
 .auth-box h1 {
-    color: #fffacd;
-    margin-bottom: 15px;
+    color: #226b35;
+    font-size: 30px;
+    margin-bottom: 12px;
 }
 
 .auth-box p {
+    color: #55765a;
     margin: 15px 0;
 }
 
-input, textarea {
+.auth-box input {
     width: 100%;
-    padding: 12px;
-    margin: 9px 0;
-    border: 1px solid #4a5ee0;
-    border-radius: 7px;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #d1e6ce;
+    border-radius: 9px;
+    background: #f8fff6;
+    color: #333;
     outline: none;
 }
 
-button, .main-btn {
-    background: lightseagreen;
-    color: white;
-    padding: 11px 20px;
-    border: none;
-    border-radius: 7px;
-    cursor: pointer;
-    text-decoration: none;
-}
-
-button:hover, .main-btn:hover {
-    background: #145b2b;
+.auth-box input:focus {
+    border-color: #35a853;
+    box-shadow: 0 0 7px #35a85340;
 }
 
 .auth-box button {
     width: 100%;
+    padding: 13px;
+    margin-top: 12px;
+    background: linear-gradient(135deg, #42b85b, #188638);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.auth-box button:hover {
+    background: #126c2e;
+    transform: translateY(-2px);
 }
 
 .auth-box a {
-    color: #238442;
+    color: #218c3d;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.auth-box a:hover {
+    color: #105e27;
+    text-decoration: underline;
+}
+
+.auth-page::before {
+    content: "Healthy Recipes\A Happy Life ♡";
+    white-space: pre;
+    position: absolute;
+    left: 7%;
+    top: 42%;
+    font-size: 27px;
+    font-weight: bold;
+    font-style: italic;
+    line-height: 1.5;
+    color: #286b38;
+    transform: rotate(-7deg);
+}
+
+.auth-page::after {
+    content: "🥬  🥗  🍅";
+    position: absolute;
+    right: 5%;
+    bottom: 10%;
+    font-size: 45px;
 }
 
 /* HEADER */
 
 header {
-    background: #e1dfe3;
+    background: #e1f0df;
     padding: 15px 4%;
     display: flex;
     justify-content: space-between;
@@ -105,6 +154,22 @@ nav a {
     color: #263b2b;
     font-weight: bold;
     font-size: 14px;
+}
+
+/* COMMON BUTTONS */
+
+button, .main-btn {
+    background: lightseagreen;
+    color: white;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+button:hover, .main-btn:hover {
+    background: #145b2b;
 }
 
 /* HOME */
@@ -158,7 +223,7 @@ nav a {
 /* UPLOAD */
 
 .upload-box {
-    background: #e5e5e5;
+    background: #e5f5e2;
     max-width: 750px;
     padding: 22px;
     margin: 25px auto;
@@ -335,9 +400,18 @@ nav a {
 .contact form {
     max-width: 500px;
     margin: 25px auto;
-    background: #bab6ed;
+    background: #e5f5e2;
     padding: 22px;
     border-radius: 12px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 9px 0;
+    border: 1px solid #b8d9b4;
+    border-radius: 7px;
+    outline: none;
 }
 
 textarea {
@@ -359,9 +433,10 @@ footer {
     line-height: 1.8;
 }
 
-/* MOBILE */
+/* MOBILE RESPONSIVE */
 
 @media(max-width: 768px) {
+
     header {
         flex-direction: column;
     }
@@ -394,6 +469,30 @@ footer {
 
     .recipe-card h2 {
         font-size: 14px;
+    }
+
+    .auth-page::before {
+        top: 7%;
+        left: 50%;
+        transform: translateX(-50%) rotate(-4deg);
+        font-size: 19px;
+        text-align: center;
+    }
+
+    .auth-page::after {
+        font-size: 30px;
+        right: 5%;
+        bottom: 3%;
+    }
+
+    .auth-box {
+        width: 100%;
+        max-width: 370px;
+        padding: 28px 22px;
+    }
+
+    .auth-box h1 {
+        font-size: 25px;
     }
 }
 
