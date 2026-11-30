@@ -1,94 +1,467 @@
-/* GREEN SMART RECIPE LOGIN */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
 
-#loginPage {
+body {
+    background: #f5fff5;
+    color: #333;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* LOGIN */
+
+.auth-page {
     min-height: 100vh;
-    width: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
-
-    background-image: url("green-login.png");
-    background-size: 100% 100%;
-    background-position: center;
-    background-repeat: no-repeat;
+    background: linear-gradient(135deg, lightpink, #7ad47c);
 }
 
-#loginPage .auth-box {
-    position: relative;
-    width: 45%;
-    height: 78vh;
-    max-width: 700px;
-    background: transparent;
-    box-shadow: none;
-    border-radius: 30px;
-    padding: 0;
-}
-
-#loginPage .auth-box h1 {
-    display: none;
-}
-
-#loginPage .auth-box form {
-    position: absolute;
-    top: 36%;
-    left: 8%;
-    width: 84%;
-}
-
-#loginPage .auth-box input {
-    height: 55px;
-    margin: 10px 0;
-    border: 2px solid #dce9dc;
+.auth-box {
+    background: #d4b1b6;
+    width: 350px;
+    max-width: 90%;
+    padding: 28px;
     border-radius: 15px;
-    background: rgba(255,255,255,0.95);
-    font-size: 16px;
+    text-align: center;
+    box-shadow: 0 5px 25px #0003;
 }
 
-#loginPage .auth-box button {
+.auth-box h1 {
+    color: #fffacd;
+    margin-bottom: 15px;
+}
+
+.auth-box p {
+    margin: 15px 0;
+}
+
+input, textarea {
     width: 100%;
-    height: 58px;
-    margin-top: 10px;
-    border-radius: 30px;
-    background: linear-gradient(90deg,#20c928,#079b25);
-    font-size: 20px;
+    padding: 12px;
+    margin: 9px 0;
+    border: 1px solid #4a5ee0;
+    border-radius: 7px;
+    outline: none;
+}
+
+button, .main-btn {
+    background: lightseagreen;
+    color: white;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+button:hover, .main-btn:hover {
+    background: #145b2b;
+}
+
+.auth-box button {
+    width: 100%;
+}
+
+.auth-box a {
+    color: #238442;
+}
+
+/* HEADER */
+
+header {
+    background: #e1dfe3;
+    padding: 15px 4%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.logo {
+    font-size: 23px;
     font-weight: bold;
+    color: #238442;
 }
 
-#loginPage .login-create {
-    position: absolute;
-    top: 83%;
-    width: 100%;
+nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #263b2b;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* HOME */
+
+.hero {
+    min-height: 430px;
+    display: flex;
+    align-items: center;
+    padding: 45px 7%;
+    background:
+        linear-gradient(#0006, #0006),
+        url("https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=1600")
+        center/cover;
+    color: white;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin-bottom: 16px;
+}
+
+.hero h2 {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 16px;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+/* SECTIONS */
+
+.scanner, .popular, .about, .contact {
+    padding: 45px 6%;
     text-align: center;
 }
 
-#loginPage .login-create a {
-    color: #08752b;
-    font-size: 19px;
+.scanner h1, .popular h1,
+.about h1, .contact h1 {
+    font-size: 28px;
+    color: #238442;
+    margin-bottom: 12px;
+}
+
+/* UPLOAD */
+
+.upload-box {
+    background: #e5e5e5;
+    max-width: 750px;
+    padding: 22px;
+    margin: 25px auto;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px #0002;
+}
+
+.upload-box input {
+    border: none;
+}
+
+.upload-note {
+    color: #555;
+    font-size: 13px;
+    margin: 10px;
+}
+
+#photoCount {
     font-weight: bold;
+    color: #238442;
+    margin: 12px;
+}
+
+.upload-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.cancel-btn {
+    background: #dc4545;
+}
+
+.cancel-btn:hover {
+    background: #a51f1f;
+}
+
+/* PHOTO PREVIEW */
+
+.preview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.preview-item {
+    background: white;
+    padding: 8px;
+    border-radius: 9px;
+    box-shadow: 0 2px 8px #0001;
+}
+
+.preview-item img {
+    width: 100%;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 7px;
+}
+
+.preview-item p {
+    font-size: 11px;
+    margin: 7px 0;
+    overflow-wrap: anywhere;
+}
+
+.preview-item select {
+    width: 100%;
+    padding: 7px;
+    border: 1px solid #aaa;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+/* RECIPE CARDS */
+
+.result-card {
+    background: white;
+    padding: 18px;
+    max-width: 650px;
+    margin: 20px auto;
+    text-align: left;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px #0002;
+    line-height: 1.8;
+}
+
+.result-card h2 {
+    color: #238442;
+    margin-bottom: 10px;
+}
+
+.recipe-photo {
+    width: 100%;
+    max-height: 230px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin: 10px 0;
+}
+
+.recipe-details {
+    background: #eff8ef;
+    padding: 14px;
+    border-radius: 8px;
+    margin-top: 12px;
+}
+
+.view-btn {
+    margin-top: 12px;
+}
+
+/* POPULAR RECIPES */
+
+.recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 18px;
+    margin-top: 30px;
+}
+
+.recipe-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    padding-bottom: 16px;
+    box-shadow: 0 3px 12px #0002;
+}
+
+.recipe-card img {
+    width: 100%;
+    height: 135px;
+    object-fit: cover;
+}
+
+.recipe-card h2 {
+    font-size: 17px;
+    margin: 12px 5px;
+}
+
+/* ABOUT */
+
+.about {
+    background: #e7f5e8;
+}
+
+.about > p {
+    max-width: 750px;
+    margin: 18px auto;
+    line-height: 1.8;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.features div {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+}
+
+.features h2 {
+    color: #238442;
+    margin-bottom: 10px;
+}
+
+/* CONTACT */
+
+.contact form {
+    max-width: 500px;
+    margin: 25px auto;
+    background: #bab6ed;
+    padding: 22px;
+    border-radius: 12px;
+}
+
+textarea {
+    height: 110px;
+    resize: vertical;
+}
+
+.contact button {
+    width: 100%;
+}
+
+/* FOOTER */
+
+footer {
+    background: #174b2b;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    line-height: 1.8;
 }
 
 /* MOBILE */
-@media(max-width:768px) {
-    #loginPage {
-        background-size: 100% 100%;
+
+@media(max-width: 768px) {
+    header {
+        flex-direction: column;
     }
 
-    #loginPage .auth-box {
-        width: 88%;
-        height: 78vh;
+    nav {
+        justify-content: center;
+        gap: 10px;
     }
 
-    #loginPage .auth-box input {
-        height: 42px;
-        font-size: 13px;
+    .hero {
+        min-height: 370px;
     }
 
-    #loginPage .auth-box button {
-        height: 45px;
-        font-size: 16px;
+    .hero h1 {
+        font-size: 29px;
     }
 
-    #loginPage .login-create a {
-        font-size: 15px;
+    .hero h2 {
+        font-size: 20px;
     }
+
+    .recipe-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .recipe-card img {
+        height: 110px;
+    }
+
+    .recipe-card h2 {
+        font-size: 14px;
+    }
+}
+
+@media(max-width: 380px) {
+    .recipe-grid {
+        grid-template-columns: 1fr;
+    }
+}/* EXACT UPLOADED LOGIN IMAGE */
+
+.exact-login {
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
+    display: block !important;
+
+    background-image: url("login-bg.png");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #e9ffe4;
+}
+
+/* EMAIL AND PASSWORD */
+
+.image-login-form {
+    position: absolute;
+    left: 31.7%;
+    top: 42.7%;
+    width: 37.5%;
+    display: flex;
+    flex-direction: column;
+    gap: 2vh;
+}
+
+.image-login-form input {
+    width: 100%;
+    height: 8.8vh;
+    margin: 0;
+    padding: 10px 20px;
+    border: 2px solid #ddd;
+    border-radius: 15px;
+    background: #fff;
+    font-size: clamp(12px, 2vw, 23px);
+}
+
+/* SIGN IN BUTTON */
+
+.image-login-form button {
+    width: 100%;
+    height: 9.8vh;
+    margin-top: 0.2vh;
+    border-radius: 40px;
+    background: linear-gradient(90deg, #20ca20, #079c24);
+    color: white;
+    font-size: clamp(15px, 2.5vw, 28px);
+    font-weight: bold;
+}
+
+/* CREATE ACCOUNT */
+
+.image-create-account {
+    position: absolute;
+    top: 84.5%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #08752b;
+    font-size: clamp(14px, 2.2vw, 25px);
+    font-weight: bold;
+    white-space: nowrap;
+    text-decoration: underline;
 }
