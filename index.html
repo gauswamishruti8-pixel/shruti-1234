@@ -4,184 +4,162 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Smart Recipe Login</title>
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(135deg, #dff7d9, #b9e8ae);
-    padding: 20px;
-}
-
-.container {
-    width: 100%;
-    max-width: 390px;
-    background: #f8fff5;
-    padding: 35px 25px;
-    border-radius: 25px;
-    box-shadow: 0 10px 30px #579c4b40;
-    text-align: center;
-    border: 2px solid #d0edc8;
-}
-
-.logo {
-    font-size: 48px;
-    margin-bottom: 5px;
-}
-
-h1 {
-    color: #145c36;
-    font-size: 29px;
-    margin-bottom: 7px;
-}
-
-.subtitle {
-    color: #52775a;
-    font-size: 12px;
-    margin-bottom: 25px;
-}
-
-.input-box {
-    display: flex;
-    align-items: center;
-    background: white;
-    border: 1px solid #c9dfc5;
-    border-radius: 10px;
-    padding: 12px;
-    margin-bottom: 13px;
-}
-
-.input-box span {
-    margin-right: 10px;
-}
-
-.input-box input {
-    border: none;
-    outline: none;
-    width: 100%;
-    font-size: 14px;
-    background: transparent;
-}
-
-.login-btn {
-    width: 100%;
-    padding: 13px;
-    border: none;
-    border-radius: 10px;
-    background: linear-gradient(90deg, #36a943, #087b31);
-    color: white;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    margin-top: 8px;
-}
-
-.login-btn:hover {
-    opacity: 0.9;
-}
-
-.or {
-    margin: 18px 0;
-    color: #52775a;
-}
-
-.create {
-    color: #126b34;
-    font-weight: bold;
-    cursor: pointer;
-    text-decoration: underline;
-}
-
-.footer {
-    margin-top: 25px;
-    color: #48804d;
-    font-size: 13px;
-}
-
-.food {
-    font-size: 35px;
-    margin-top: 18px;
-}
-</style>
+<title>Smart Recipe Website</title>
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<div class="container">
-
+<!-- LOGIN -->
+<section id="loginPage" class="auth-page">
+  <div class="auth-box">
     <div class="logo">👨‍🍳</div>
-
     <h1>Smart Recipe</h1>
-
-    <p class="subtitle">
-        Cook Smart • Eat Healthy • Live Happy
-    </p>
+    <p>Cook Smart • Eat Healthy • Live Happy</p>
 
     <form id="loginForm">
-
-        <div class="input-box">
-            <span>✉️</span>
-            <input type="email"
-            id="email"
-            placeholder="Enter Email"
-            required>
-        </div>
-
-        <div class="input-box">
-            <span>🔒</span>
-            <input type="password"
-            id="password"
-            placeholder="Enter Password"
-            required>
-        </div>
-
-        <button class="login-btn" type="submit">
-            ⇥ Sign In
-        </button>
-
+      <input type="email" id="loginEmail" placeholder="Enter Email" required>
+      <input type="password" id="loginPassword" placeholder="Enter Password" required>
+      <button class="main-btn">Sign In</button>
     </form>
 
-    <p class="or">Or</p>
-
-    <p class="create" onclick="createAccount()">
-        Create Account
+    <p class="switch" onclick="showPage('signupPage')">
+      Create Account
     </p>
+  </div>
+</section>
 
-    <div class="food">
-        🥗 🥦 🍅 🥬
-    </div>
+<!-- SIGNUP -->
+<section id="signupPage" class="auth-page hidden">
+  <div class="auth-box">
+    <div class="logo">🥗</div>
+    <h1>Create Account</h1>
+    <p>Join Smart Recipe Today!</p>
 
-    <p class="footer">
-        Healthy Recipes, Happy Life 💚
+    <form id="signupForm">
+      <input type="text" id="signupName" placeholder="Full Name" required>
+      <input type="email" id="signupEmail" placeholder="Email" required>
+      <input type="password" id="signupPassword" placeholder="Password (6+ characters)" minlength="6" required>
+      <button class="main-btn">Create Account</button>
+    </form>
+
+    <p class="switch" onclick="showPage('loginPage')">
+      Already have an account? Login
     </p>
+  </div>
+</section>
 
+<!-- HOME -->
+<section id="homePage" class="hidden">
+
+<header>
+  <h2>👨‍🍳 Smart Recipe</h2>
+  <div class="header-buttons">
+    <span id="welcome"></span>
+    <button id="adminButton" class="hidden" onclick="openAdmin()">Admin Panel</button>
+    <button onclick="logout()">Logout</button>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Healthy Recipes, Happy Life ❤️</h1>
+  <p>Discover Delicious Vegetarian Recipes</p>
+
+  <div class="themes">
+    <button class="purple" onclick="changeTheme('purple')">Purple</button>
+    <button class="green" onclick="changeTheme('green')">Green</button>
+    <button class="orange" onclick="changeTheme('orange')">Orange</button>
+    <button class="blue" onclick="changeTheme('blue')">Blue</button>
+  </div>
 </div>
 
-<script>
-document.getElementById("loginForm")
-.addEventListener("submit", function(e) {
-    e.preventDefault();
+<div class="container">
+  <h2>🍽 Explore Recipes</h2>
 
-    let email = document.getElementById("email").value;
-    let password = document.getElementById("password").value;
+  <input type="text" id="searchInput"
+    placeholder="Search recipe..."
+    oninput="renderRecipes()">
 
-    alert("Login UI Ready! Email: " + email);
-});
+  <div class="categories">
+    <button class="active" onclick="filterCategory('All',this)">All</button>
+    <button onclick="filterCategory('Breakfast',this)">Breakfast</button>
+    <button onclick="filterCategory('Lunch',this)">Lunch</button>
+    <button onclick="filterCategory('Dinner',this)">Dinner</button>
+    <button onclick="filterCategory('Snacks',this)">Snacks</button>
+    <button onclick="filterCategory('Favorites',this)">❤️ Favorites</button>
+  </div>
 
-function createAccount() {
-    alert("Create Account Page Coming Soon!");
-}
-</script>
+  <div id="recipeGrid" class="recipe-grid"></div>
+</div>
 
+<footer>
+  <h3>Smart Recipe 👨‍🍳</h3>
+  <p>Cook Smart • Eat Healthy • Live Happy</p>
+</footer>
+
+</section>
+
+<!-- ADMIN PANEL -->
+<section id="adminPage" class="hidden">
+
+<header>
+  <h2>⚙️ Admin Dashboard</h2>
+  <div class="header-buttons">
+    <button onclick="showHome()">Home</button>
+    <button onclick="logout()">Logout</button>
+  </div>
+</header>
+
+<div class="container">
+  <h1>Admin Panel</h1>
+  <p>Manage Your Vegetarian Recipes</p>
+
+  <div class="admin-box">
+    <h2>➕ Add New Recipe</h2>
+
+    <form id="recipeForm">
+      <input type="text" id="recipeName"
+        placeholder="Recipe Name" required>
+
+      <select id="recipeCategory" required>
+        <option value="">Select Category</option>
+        <option>Breakfast</option>
+        <option>Lunch</option>
+        <option>Dinner</option>
+        <option>Snacks</option>
+      </select>
+
+      <input type="text" id="recipeTime"
+        placeholder="Cooking Time (e.g. 30 min)" required>
+
+      <input type="url" id="recipeImage"
+        placeholder="Recipe Image URL (https://...)">
+
+      <textarea id="recipeIngredients"
+        placeholder="Ingredients (separate with commas)"
+        required></textarea>
+
+      <textarea id="recipeSteps"
+        placeholder="Cooking Steps (separate with new lines)"
+        required></textarea>
+
+      <button class="main-btn">Add Recipe</button>
+    </form>
+  </div>
+
+  <h2>📋 Manage Recipes</h2>
+  <div id="adminRecipeList" class="admin-list"></div>
+</div>
+
+</section>
+
+<!-- RECIPE DETAILS -->
+<div id="recipeModal" class="modal hidden">
+  <div class="modal-content">
+    <button class="close" onclick="closeModal()">✕ Close</button>
+    <div id="modalDetails"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>
