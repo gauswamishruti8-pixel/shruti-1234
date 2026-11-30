@@ -1,4 +1,4 @@
-/* VEGETABLE RECIPES */
+/* ================= VEGETABLE RECIPES ================= */
 
 const recipes = {
     tomato: {
@@ -87,7 +87,118 @@ const recipes = {
 };
 
 
-/* PAGE CHANGE */
+/* ================= POPULAR RECIPES ================= */
+
+const popularRecipes = {
+
+    salad: {
+        name: "Vegetable Salad",
+        time: "10 Minutes",
+        ingredients: "Cucumber, Tomato, Onion, Carrot, Lemon, Salt, Black Pepper",
+        steps: "Wash and chop all vegetables. Mix them in a bowl. Add lemon juice, salt and black pepper. Mix well and serve fresh."
+    },
+
+    soup: {
+        name: "Vegetable Soup",
+        time: "20 Minutes",
+        ingredients: "Carrot, Cabbage, Beans, Onion, Garlic, Salt, Pepper",
+        steps: "Chop all vegetables. Cook onion and garlic in a pan. Add vegetables and water. Add salt and pepper. Cook until vegetables become soft."
+    },
+
+    bowl: {
+        name: "Healthy Bowl",
+        time: "15 Minutes",
+        ingredients: "Lettuce, Cucumber, Tomato, Carrot, Corn, Lemon",
+        steps: "Wash and chop all vegetables. Add boiled corn. Mix everything in a bowl. Add lemon juice and seasoning."
+    },
+
+    pasta: {
+        name: "Vegetable Pasta",
+        time: "25 Minutes",
+        ingredients: "Pasta, Onion, Capsicum, Tomato, Garlic, Salt, Chilli Flakes, Oregano",
+        steps: "Boil pasta. Heat oil and cook garlic, onion and vegetables. Add tomato sauce and spices. Add boiled pasta and mix well."
+    },
+
+    potato: {
+        name: "Potato Sabzi",
+        time: "20 Minutes",
+        ingredients: "Potato, Oil, Cumin, Turmeric, Red Chilli Powder, Salt, Coriander",
+        steps: "Cut potatoes into small pieces. Heat oil and add cumin. Add potatoes and spices. Cover and cook until soft. Garnish with coriander."
+    },
+
+    paneer: {
+        name: "Paneer Curry",
+        time: "30 Minutes",
+        ingredients: "Paneer, Onion, Tomato, Ginger, Garlic, Oil, Turmeric, Chilli Powder, Garam Masala",
+        steps: "Prepare onion and tomato gravy. Add ginger, garlic and spices. Add paneer pieces and a little water. Cook for a few minutes."
+    },
+
+    samosa: {
+        name: "Vegetable Samosa",
+        time: "35 Minutes",
+        ingredients: "Potato, Peas, Flour, Oil, Cumin, Coriander Powder, Salt, Chilli Powder",
+        steps: "Prepare a filling using boiled potato, peas and spices. Fill the dough with the mixture. Shape into samosas and cook until golden."
+    },
+
+    fresh: {
+        name: "Fresh Salad",
+        time: "10 Minutes",
+        ingredients: "Cucumber, Tomato, Onion, Lettuce, Lemon, Salt, Pepper",
+        steps: "Wash and cut all vegetables. Put them in a bowl. Add lemon juice, salt and pepper. Mix and serve."
+    },
+
+    curry: {
+        name: "Vegetable Curry",
+        time: "25 Minutes",
+        ingredients: "Carrot, Potato, Peas, Beans, Onion, Tomato, Turmeric, Salt, Garam Masala",
+        steps: "Heat oil and cook onion and tomato. Add spices and chopped vegetables. Add water and cook until vegetables are soft."
+    },
+
+    pulao: {
+        name: "Vegetable Pulao",
+        time: "30 Minutes",
+        ingredients: "Rice, Carrot, Peas, Beans, Onion, Cumin, Bay Leaf, Salt, Garam Masala",
+        steps: "Wash rice. Heat oil and add cumin and bay leaf. Add vegetables and spices. Add rice and water. Cook until rice is ready."
+    },
+
+    kofta: {
+        name: "Veg Kofta",
+        time: "35 Minutes",
+        ingredients: "Potato, Carrot, Cabbage, Besan, Salt, Chilli Powder, Turmeric, Oil",
+        steps: "Mix grated vegetables with besan and spices. Shape into small balls. Cook until golden. Serve with tomato gravy."
+    },
+
+    dal: {
+        name: "Dal Tadka",
+        time: "25 Minutes",
+        ingredients: "Toor Dal, Tomato, Onion, Garlic, Cumin, Turmeric, Salt, Ghee, Red Chilli",
+        steps: "Wash and cook dal until soft. Heat ghee in a pan. Add cumin, garlic, onion, tomato and spices. Add this tadka to the cooked dal."
+    },
+
+    stuffedCapsicum: {
+        name: "Stuffed Capsicum",
+        time: "30 Minutes",
+        ingredients: "Capsicum, Potato, Onion, Cumin, Turmeric, Chilli Powder, Salt, Coriander",
+        steps: "Prepare potato filling with onion and spices. Remove the seeds from capsicum. Fill each capsicum with the mixture. Cook covered until soft."
+    },
+
+    manchurian: {
+        name: "Veg Manchurian",
+        time: "35 Minutes",
+        ingredients: "Cabbage, Carrot, Capsicum, Corn Flour, Maida, Garlic, Soy Sauce, Tomato Sauce",
+        steps: "Mix grated vegetables with flour and make small balls. Cook until golden. Prepare sauce using garlic, soy sauce and tomato sauce. Add the balls and mix."
+    },
+
+    thepla: {
+        name: "Methi Thepla",
+        time: "25 Minutes",
+        ingredients: "Wheat Flour, Methi Leaves, Curd, Turmeric, Chilli Powder, Sesame Seeds, Salt, Oil",
+        steps: "Mix wheat flour, chopped methi leaves, curd and spices. Make a soft dough. Roll into thin theplas and cook on a tawa with a little oil."
+    }
+};
+
+
+/* ================= PAGE CHANGE ================= */
 
 function showPage(pageId) {
 
@@ -99,7 +210,7 @@ function showPage(pageId) {
 }
 
 
-/* SIGN UP */
+/* ================= SIGN UP ================= */
 
 document.getElementById("signupForm").addEventListener("submit", function(e) {
 
@@ -126,7 +237,7 @@ document.getElementById("signupForm").addEventListener("submit", function(e) {
 });
 
 
-/* SIGN IN */
+/* ================= SIGN IN ================= */
 
 document.getElementById("loginForm").addEventListener("submit", function(e) {
 
@@ -150,17 +261,15 @@ document.getElementById("loginForm").addEventListener("submit", function(e) {
 });
 
 
-/* LOGOUT */
+/* ================= LOGOUT ================= */
 
 function logout() {
-
     showPage("loginPage");
-
     alert("You have logged out successfully!");
 }
 
 
-/* MULTIPLE PHOTO UPLOAD */
+/* ================= MULTIPLE PHOTO UPLOAD ================= */
 
 const imageInput = document.getElementById("vegetableImage");
 const previewContainer = document.getElementById("previewContainer");
@@ -168,6 +277,7 @@ const photoCount = document.getElementById("photoCount");
 
 let uploadedPhotos = [];
 let photoURLs = [];
+
 
 imageInput.addEventListener("change", function() {
 
@@ -193,7 +303,7 @@ imageInput.addEventListener("change", function() {
 });
 
 
-/* SHOW PHOTO PREVIEWS */
+/* ================= PHOTO PREVIEW ================= */
 
 function renderPreviews() {
 
@@ -202,8 +312,7 @@ function renderPreviews() {
     photoURLs.forEach(url => URL.revokeObjectURL(url));
     photoURLs = [];
 
-    photoCount.innerText =
-        uploadedPhotos.length + " photos selected";
+    photoCount.innerText = uploadedPhotos.length + " photos selected";
 
     uploadedPhotos.forEach((file, index) => {
 
@@ -230,25 +339,21 @@ function renderPreviews() {
         const defaultOption = document.createElement("option");
         defaultOption.value = "";
         defaultOption.textContent = "Choose Vegetable";
-
         select.appendChild(defaultOption);
 
         Object.keys(recipes).forEach(key => {
 
             const option = document.createElement("option");
-
             option.value = key;
             option.textContent = recipes[key].name;
 
             select.appendChild(option);
         });
 
-        // Guess vegetable from filename
-
+        // Try to match vegetable name from file name
         const fileName = file.name.toLowerCase();
 
         for (let key of Object.keys(recipes)) {
-
             if (fileName.includes(key)) {
                 select.value = key;
                 break;
@@ -265,7 +370,7 @@ function renderPreviews() {
 }
 
 
-/* CANCEL ALL PHOTOS */
+/* ================= CANCEL PHOTOS ================= */
 
 function cancelPhotos() {
 
@@ -280,9 +385,7 @@ function cancelPhotos() {
     photoURLs = [];
 
     imageInput.value = "";
-
     previewContainer.innerHTML = "";
-
     document.getElementById("recipeResult").innerHTML = "";
 
     photoCount.innerText = "No photos selected";
@@ -291,7 +394,7 @@ function cancelPhotos() {
 }
 
 
-/* FIND RECIPES */
+/* ================= FIND VEGETABLE RECIPES ================= */
 
 function findRecipe() {
 
@@ -302,8 +405,6 @@ function findRecipe() {
 
     const selects = document.querySelectorAll(".vegetable-select");
 
-    const result = document.getElementById("recipeResult");
-
     const missing = Array.from(selects).some(select => !select.value);
 
     if (missing) {
@@ -311,8 +412,9 @@ function findRecipe() {
         return;
     }
 
-    result.innerHTML =
-        "<h2 class='recipe-heading'>Your Vegetable Recipes</h2>";
+    const result = document.getElementById("recipeResult");
+
+    result.innerHTML = "<h2 class='recipe-heading'>Your Vegetable Recipes</h2>";
 
     uploadedPhotos.forEach((file, index) => {
 
@@ -339,12 +441,10 @@ function findRecipe() {
         fileText.textContent = "Uploaded Photo: " + file.name;
 
         const ingredients = document.createElement("p");
-        ingredients.textContent =
-            "Ingredients: " + recipe.ingredients;
+        ingredients.textContent = "Ingredients: " + recipe.ingredients;
 
         const time = document.createElement("p");
-        time.textContent =
-            "Cooking Time: " + recipe.time;
+        time.textContent = "Cooking Time: " + recipe.time;
 
         const viewButton = document.createElement("button");
         viewButton.className = "view-btn";
@@ -354,8 +454,7 @@ function findRecipe() {
         details.className = "recipe-details hidden";
 
         const preparation = document.createElement("p");
-        preparation.textContent =
-            "Preparation: " + recipe.steps;
+        preparation.textContent = "Preparation: " + recipe.steps;
 
         details.appendChild(preparation);
 
@@ -378,86 +477,53 @@ function findRecipe() {
         card.appendChild(details);
 
         result.appendChild(card);
-
     });
 
     result.scrollIntoView({ behavior: "smooth" });
 }
 
 
-/* POPULAR RECIPES */
-
-const popularRecipes = {
-
-    salad: [
-        "Vegetable Salad",
-        "Cucumber, Tomato, Carrot, Lemon",
-        "Cut all vegetables, mix with lemon juice and salt."
-    ],
-
-    soup: [
-        "Vegetable Soup",
-        "Carrot, Tomato, Onion, Water, Salt",
-        "Boil vegetables, add seasoning and cook until soft."
-    ],
-
-    bowl: [
-        "Healthy Bowl",
-        "Mixed Vegetables, Rice, Lemon",
-        "Cook vegetables and serve with rice."
-    ],
-
-    pasta: [
-        "Vegetable Pasta",
-        "Pasta, Tomato, Onion, Capsicum",
-        "Boil pasta, prepare vegetable sauce and mix."
-    ],
-
-    potato: [
-        "Potato Sabzi",
-        "Potato, Oil, Salt, Turmeric",
-        "Cook potatoes with spices until soft."
-    ],
-
-    fresh: [
-        "Fresh Salad",
-        "Cucumber, Tomato, Carrot, Lemon",
-        "Chop vegetables and mix with lemon and salt."
-    ],
-
-    carrot: [
-        "Carrot Sabzi",
-        "Carrot, Cumin, Oil, Salt",
-        "Cook carrots with cumin and spices."
-    ],
-
-    spinach: [
-        "Palak Sabzi",
-        "Spinach, Garlic, Oil, Salt",
-        "Cook spinach with garlic and salt."
-    ]
-
-};
-
+/* ================= SHOW POPULAR RECIPE ================= */
 
 function showPopularRecipe(type) {
 
     const recipe = popularRecipes[type];
 
-    document.getElementById("popularResult").innerHTML = `
+    if (!recipe) {
+        alert("Recipe not found!");
+        return;
+    }
+
+    const result = document.getElementById("popularResult");
+
+    result.innerHTML = `
         <div class="result-card">
-            <h2>${recipe[0]}</h2>
-            <p><b>Ingredients:</b> ${recipe[1]}</p>
-            <p><b>Preparation:</b> ${recipe[2]}</p>
+
+            <h2>🍽️ ${recipe.name}</h2>
+
+            <p><strong>⏰ Cooking Time:</strong> ${recipe.time}</p>
+
+            <div class="recipe-details">
+                <h3>🥕 Ingredients</h3>
+                <p>${recipe.ingredients}</p>
+            </div>
+
+            <div class="recipe-details">
+                <h3>👩‍🍳 Preparation</h3>
+                <p>${recipe.steps}</p>
+            </div>
+
         </div>
     `;
 
-    document.getElementById("popularResult")
-        .scrollIntoView({ behavior: "smooth" });
+    result.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
 }
 
 
-/* CONTACT */
+/* ================= CONTACT FORM ================= */
 
 document.getElementById("contactForm").addEventListener("submit", function(e) {
 
