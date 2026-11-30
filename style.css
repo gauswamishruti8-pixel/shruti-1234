@@ -15,137 +15,253 @@ body {
     display: none !important;
 }
 
-/* LOGIN DESIGN */
+/* ===== GREEN LOGIN PAGE ===== */
 
-.auth-page {
+#loginPage.auth-page {
     min-height: 100vh;
+    width: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
+    gap: 35px;
+    padding: 35px 25px;
     position: relative;
-    padding: 35px 20px;
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at 10% 10%, #c5f5bd, transparent 35%),
+        radial-gradient(circle at 90% 90%, #b7edb0, transparent 35%),
+        linear-gradient(135deg, #f2fff0, #d9f9d2);
 }
 
-.login-screen {
-    background: linear-gradient(120deg, #d8f5d3, #f5fff0, #c9edc5);
+/* LEFT SIDE TEXT */
+
+.login-tagline {
+    width: 280px;
+    color: #08632c;
+    z-index: 1;
 }
 
-.theme-label {
-    position: absolute;
-    top: 25px;
-    left: 25px;
-    background: #269b43;
-    color: white;
-    padding: 12px 24px;
-    border-radius: 35px;
-    font-weight: bold;
-}
-
-.login-layout {
-    width: 100%;
-    max-width: 1250px;
-    display: grid;
-    grid-template-columns: 0.8fr 1.5fr 0.8fr;
-    align-items: center;
-    gap: 25px;
-}
-
-/* LEFT SIDE */
-
-.login-left {
-    color: #125c32;
-    padding: 20px;
-}
-
-.login-left h1 {
+.login-tagline h2 {
     font-size: 43px;
     line-height: 1.3;
     font-style: italic;
-    font-family: cursive;
+    margin-bottom: 15px;
 }
 
-.login-left .heart {
-    font-size: 55px;
-    margin-left: 50px;
-}
-
-.login-left p {
+.login-tagline p {
+    font-size: 15px;
     font-weight: bold;
-    margin-top: 15px;
 }
 
 /* LOGIN CARD */
 
-.auth-box {
-    background: rgba(255,255,255,0.90);
-    width: 100%;
-    max-width: 500px;
-    padding: 35px;
-    border-radius: 28px;
+#loginPage .auth-box {
+    background: rgba(255,255,255,0.96);
+    width: 520px;
+    max-width: 100%;
+    padding: 40px;
+    border-radius: 30px;
     text-align: center;
-    box-shadow: 0 10px 35px #286c3525;
-    border: 1px solid white;
+    border: 1px solid #e0f3dd;
+
+    box-shadow:
+        0 15px 40px rgba(27,120,45,0.18);
+
+    z-index: 2;
 }
 
-.login-box {
-    margin: auto;
-}
+/* LOGO AND HEADING */
 
-.chef-logo {
+.login-logo {
     font-size: 65px;
-    margin-bottom: 8px;
+    margin-bottom: 5px;
 }
 
-.auth-box h1 {
-    color: #064c2a;
-    font-size: 36px;
-    margin-bottom: 8px;
+#loginPage .auth-box h1 {
+    color: #08652d;
+    font-size: 43px;
+    margin-bottom: 10px;
 }
 
-.tagline {
-    color: #66836c;
-    font-size: 14px;
-    font-weight: bold;
+#loginPage .login-subtitle {
+    color: #176b36;
+    font-size: 17px;
+    font-weight: 600;
+    margin: 12px 0;
 }
 
-.title-line {
-    width: 150px;
+.green-line {
+    width: 180px;
     height: 4px;
-    background: #31a94c;
     border-radius: 10px;
+    background: linear-gradient(to right, #0b762c, #39d52b);
     margin: 18px auto 25px;
 }
 
 /* INPUT FIELDS */
 
-.input-group {
+#loginPage .login-input {
     display: flex;
     align-items: center;
-    background: #f8fff7;
-    border: 1px solid #d5e8d4;
+    gap: 12px;
+    border: 2px solid #dddddd;
     border-radius: 13px;
-    padding: 0 15px;
+    padding: 5px 15px;
+    margin: 15px 0;
+    background: #ffffff;
+}
+
+#loginPage .login-input span {
+    font-size: 23px;
+}
+
+#loginPage .login-input input {
+    width: 100%;
+    border: none;
+    outline: none;
+    margin: 0;
+    padding: 13px 5px;
+    font-size: 17px;
+    background: transparent;
+}
+
+#loginPage .login-input:focus-within {
+    border-color: #26ad3d;
+}
+
+/* SIGN IN BUTTON */
+
+#loginPage .green-login-btn {
+    width: 100%;
+    padding: 16px;
+    margin-top: 12px;
+    border-radius: 35px;
+    border: none;
+
+    background: linear-gradient(
+        90deg,
+        #29db24,
+        #079c27
+    );
+
+    color: white;
+    font-size: 23px;
+    font-weight: bold;
+    cursor: pointer;
+
+    box-shadow: 0 7px 18px #29b83c55;
+}
+
+#loginPage .green-login-btn:hover {
+    background: #087b28;
+    transform: translateY(-2px);
+}
+
+/* OR SECTION */
+
+#loginPage .or-line {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+#loginPage .or-line span {
+    flex: 1;
+    height: 2px;
+    background: #dddddd;
+}
+
+#loginPage .or-line p {
+    color: #08652d;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* CREATE ACCOUNT */
+
+#loginPage .create-account {
+    color: #08742c;
+    font-size: 21px;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+#loginPage .create-account:hover {
+    color: #2abf39;
+}
+
+/* FOOD DECORATION */
+
+.food-decoration {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+    font-size: 65px;
+    z-index: 1;
+}
+
+.food-decoration div {
+    filter: drop-shadow(0 5px 8px #398b3540);
+}
+
+/* ===== SIGNUP PAGE ===== */
+
+#signupPage.auth-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #e9ffe5, #b9edb5);
+}
+
+#signupPage .auth-box {
+    background: white;
+    width: 380px;
+    max-width: 90%;
+    padding: 28px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 5px 25px #0003;
+}
+
+#signupPage .auth-box h1 {
+    color: #08742d;
+    margin-bottom: 15px;
+}
+
+#signupPage .auth-box p {
     margin: 15px 0;
 }
 
-.input-group span {
-    font-size: 21px;
-    color: #176b37;
-}
-
-.input-group input {
-    border: none;
-    background: transparent;
-    margin: 0;
-    padding: 17px 12px;
+#signupPage .auth-box input {
+    width: 100%;
+    padding: 12px;
+    margin: 9px 0;
+    border: 1px solid #9acb9a;
+    border-radius: 7px;
     outline: none;
-    color: #174b2b;
 }
 
-/* BUTTONS */
+#signupPage .auth-box button {
+    width: 100%;
+    background: linear-gradient(90deg, #29db24, #079c27);
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+#signupPage .auth-box a {
+    color: #08742d;
+}
+
+/* COMMON BUTTONS */
 
 button, .main-btn {
-    background: #138b3d;
+    background: lightseagreen;
     color: white;
     padding: 11px 20px;
     border: none;
@@ -158,87 +274,10 @@ button:hover, .main-btn:hover {
     background: #145b2b;
 }
 
-.login-btn {
-    width: 100%;
-    background: linear-gradient(90deg, #21c83c, #07852f);
-    padding: 16px;
-    border-radius: 35px;
-    font-size: 18px;
-    font-weight: bold;
-    margin-top: 15px;
-}
-
-.login-btn:hover {
-    background: #075e29;
-}
-
-/* OR LINE */
-
-.or-line {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin: 25px 0;
-    color: #777;
-}
-
-.or-line::before,
-.or-line::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: #cbd9ca;
-}
-
-.create-text a,
-.auth-box a {
-    color: #087a32;
-    font-weight: bold;
-    font-size: 17px;
-}
-
-/* RIGHT SIDE FOOD IMAGES */
-
-.login-right {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-}
-
-.login-right img {
-    width: 100%;
-    height: 155px;
-    object-fit: cover;
-    border-radius: 25px;
-    box-shadow: 0 5px 18px #0002;
-}
-
-/* SIGNUP */
-
-.signup-screen {
-    background: linear-gradient(120deg, #d8f5d3, #f5fff0);
-}
-
-.signup-box {
-    max-width: 430px;
-}
-
-.signup-box input {
-    background: #f8fff7;
-    border: 1px solid #cce3cb;
-    border-radius: 10px;
-    padding: 14px;
-    margin: 9px 0;
-}
-
-.signup-box p {
-    margin-top: 18px;
-}
-
 /* HEADER */
 
 header {
-    background: #e1f3e4;
+    background: #e1f1e3;
     padding: 15px 4%;
     display: flex;
     justify-content: space-between;
@@ -301,7 +340,7 @@ nav a {
     line-height: 1.6;
 }
 
-/* MAIN SECTIONS */
+/* SECTIONS */
 
 .scanner, .popular, .about, .contact {
     padding: 45px 6%;
@@ -318,7 +357,7 @@ nav a {
 /* UPLOAD */
 
 .upload-box {
-    background: #e5f3e5;
+    background: #e5f5e5;
     max-width: 750px;
     padding: 22px;
     margin: 25px auto;
@@ -495,7 +534,7 @@ nav a {
 .contact form {
     max-width: 500px;
     margin: 25px auto;
-    background: #e2f2e4;
+    background: #e3f4e2;
     padding: 22px;
     border-radius: 12px;
 }
@@ -504,7 +543,7 @@ input, textarea {
     width: 100%;
     padding: 12px;
     margin: 9px 0;
-    border: 1px solid #b8d5bb;
+    border: 1px solid #9acb9a;
     border-radius: 7px;
     outline: none;
 }
@@ -528,53 +567,54 @@ footer {
     line-height: 1.8;
 }
 
-/* TABLET */
-
-@media(max-width: 850px) {
-
-    .login-layout {
-        grid-template-columns: 1fr;
-        max-width: 500px;
-    }
-
-    .login-left {
-        text-align: center;
-        padding: 10px;
-    }
-
-    .login-left h1 {
-        font-size: 30px;
-    }
-
-    .login-left .heart {
-        display: none;
-    }
-
-    .login-right {
-        flex-direction: row;
-        justify-content: center;
-    }
-
-    .login-right img {
-        width: 30%;
-        height: 95px;
-    }
-
-    .theme-label {
-        position: relative;
-        top: auto;
-        left: auto;
-        margin-bottom: 20px;
-    }
-
-    .auth-page {
-        flex-direction: column;
-    }
-}
-
-/* MOBILE */
+/* MOBILE RESPONSIVE */
 
 @media(max-width: 768px) {
+
+    #loginPage.auth-page {
+        flex-direction: column;
+        gap: 12px;
+        padding: 22px 12px;
+    }
+
+    .login-tagline {
+        width: 100%;
+        text-align: center;
+    }
+
+    .login-tagline h2 {
+        font-size: 25px;
+        margin-bottom: 5px;
+    }
+
+    .login-tagline p {
+        font-size: 12px;
+    }
+
+    #loginPage .auth-box {
+        width: 100%;
+        max-width: 450px;
+        padding: 25px 18px;
+        border-radius: 22px;
+    }
+
+    #loginPage .auth-box h1 {
+        font-size: 33px;
+    }
+
+    #loginPage .login-subtitle {
+        font-size: 14px;
+    }
+
+    #loginPage .green-login-btn {
+        font-size: 19px;
+    }
+
+    .food-decoration {
+        flex-direction: row;
+        gap: 25px;
+        font-size: 35px;
+    }
 
     header {
         flex-direction: column;
@@ -611,27 +651,14 @@ footer {
     }
 }
 
-@media(max-width: 480px) {
-
-    .auth-box {
-        padding: 23px 17px;
-    }
-
-    .auth-box h1 {
-        font-size: 29px;
-    }
-
-    .login-left h1 {
-        font-size: 27px;
-    }
-
-    .login-right img {
-        height: 75px;
-    }
-}
-
 @media(max-width: 380px) {
+
     .recipe-grid {
         grid-template-columns: 1fr;
     }
+
+    #loginPage .auth-box {
+        padding: 22px 14px;
+    }
+
 }
