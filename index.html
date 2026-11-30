@@ -8,96 +8,63 @@
 </head>
 <body>
 
-<!-- GREEN LOGIN PAGE -->
+<!-- NEW GREEN LOGIN PAGE -->
 <section id="loginPage" class="auth-page">
 
-    <div class="login-left">
-        <div class="brand-name">🥗 Smart Recipe</div>
-
-        <div class="welcome-content">
-            <p class="welcome-small">FRESH FOOD • HEALTHY LIVING</p>
-            <h1>Welcome to<br><span>Smart Recipe!</span></h1>
-            <p>
-                Discover delicious vegetarian recipes with the
-                vegetables available in your kitchen.
-            </p>
-
-            <div class="login-features">
-                <div>🥕 Fresh vegetable ideas</div>
-                <div>🍲 Easy cooking recipes</div>
-                <div>🌿 Healthy vegetarian meals</div>
-            </div>
-        </div>
-
-        <p class="left-footer">Cook Smart • Eat Healthy • Live Happy</p>
+    <div class="login-tagline">
+        <h2>Healthy<br>Recipes<br>Happy Life</h2>
+        <p>Fresh Food • Healthy Living</p>
     </div>
 
-    <div class="login-right">
-        <div class="auth-box">
+    <div class="auth-box">
 
-            <div class="login-logo">👨‍🍳</div>
-            <h1>Welcome Back!</h1>
-            <p class="login-subtitle">Login to continue your healthy journey.</p>
+        <div class="login-logo">👨‍🍳</div>
 
-            <div class="login-tabs">
-                <button type="button" class="active-tab">Login</button>
-                <button type="button" onclick="showPage('signupPage')">Sign Up</button>
+        <h1>Smart Recipe</h1>
+
+        <p class="login-subtitle">
+            Cook Smart • Eat Healthy • Live Happy
+        </p>
+
+        <div class="green-line"></div>
+
+        <form id="loginForm">
+
+            <div class="login-input">
+                <span>✉️</span>
+                <input type="email" id="loginEmail"
+                placeholder="Enter Email" required>
             </div>
 
-            <form id="loginForm">
-
-                <label for="loginEmail">Email Address</label>
-                <div class="login-input">
-                    <span>✉</span>
-                    <input type="email" id="loginEmail"
-                           placeholder="Enter your email" required>
-                </div>
-
-                <label for="loginPassword">Password</label>
-                <div class="login-input">
-                    <span>🔒</span>
-                    <input type="password" id="loginPassword"
-                           placeholder="Enter your password" required>
-                    <button type="button" class="password-toggle"
-                            onclick="togglePassword()">Show</button>
-                </div>
-
-                <div class="login-options">
-                    <label class="remember-label">
-                        <input type="checkbox" id="rememberMe">
-                        Remember me
-                    </label>
-
-                    <a href="#" onclick="forgotPassword(event)">Forgot Password?</a>
-                </div>
-
-                <button type="submit" class="green-login-btn">
-                    Login Now <span>➜</span>
-                </button>
-
-            </form>
-
-            <div class="or-line">
-                <span></span>
-                <p>Or continue with</p>
-                <span></span>
+            <div class="login-input">
+                <span>🔒</span>
+                <input type="password" id="loginPassword"
+                placeholder="Enter Password" required>
             </div>
 
-            <div class="social-buttons">
-                <button type="button" onclick="socialLogin('Google')">
-                    <span class="google-icon">G</span> Google
-                </button>
-                <button type="button" onclick="socialLogin('Facebook')">
-                    <span class="facebook-icon">f</span> Facebook
-                </button>
-            </div>
+            <button type="submit" class="green-login-btn">
+                ➜ Sign In
+            </button>
 
-            <p class="signup-text">
-                Don't have an account?
-                <a href="#" onclick="showPage('signupPage')">Create Account</a>
-            </p>
+        </form>
 
+        <div class="or-line">
+            <span></span>
+            <p>or</p>
+            <span></span>
         </div>
+
+        <a href="#" class="create-account"
+        onclick="showPage('signupPage')">
+            Create Account
+        </a>
+
+    </div>
+
+    <div class="food-decoration">
+        <div>🥗</div>
+        <div>🍝</div>
+        <div>🍲</div>
     </div>
 
 </section>
@@ -106,32 +73,33 @@
 <!-- SIGNUP PAGE -->
 <section id="signupPage" class="auth-page hidden">
 
-    <div class="auth-box signup-box">
-        <div class="login-logo">🥗</div>
+    <div class="auth-box">
         <h1>Create Account</h1>
         <p>Join Smart Recipe Today!</p>
 
         <form id="signupForm">
 
             <input type="text" id="signupName"
-                   placeholder="Full Name" required>
+            placeholder="Full Name" required>
 
             <input type="email" id="signupEmail"
-                   placeholder="Email Address" required>
+            placeholder="Email Address" required>
 
             <input type="password" id="signupPassword"
-                   placeholder="Create Password"
-                   required minlength="6">
+            placeholder="Create Password"
+            required minlength="6">
 
             <input type="password" id="confirmPassword"
-                   placeholder="Confirm Password" required>
+            placeholder="Confirm Password" required>
 
             <button type="submit">Sign Up</button>
 
         </form>
 
         <p>Already have an account?
-            <a href="#" onclick="showPage('loginPage')">Sign In</a>
+            <a href="#" onclick="showPage('loginPage')">
+                Sign In
+            </a>
         </p>
     </div>
 
@@ -142,6 +110,7 @@
 <div id="mainWebsite" class="hidden">
 
 <header>
+
     <div class="logo">🥗 Smart Recipe</div>
 
     <nav>
@@ -152,51 +121,74 @@
         <a href="#contact">Contact</a>
         <button onclick="logout()">Logout</button>
     </nav>
+
 </header>
 
 
 <!-- HOME -->
 <section id="home" class="hero">
+
     <div class="hero-content">
+
         <h1>Welcome to Smart Recipe</h1>
+
         <h2>Discover Delicious Recipes From Your Vegetables!</h2>
+
         <p>
             Upload your vegetable photos and discover
             delicious food you can prepare.
         </p>
-        <a href="#scanner" class="main-btn">Explore Recipes</a>
+
+        <a href="#scanner" class="main-btn">
+            Explore Recipes
+        </a>
+
     </div>
+
 </section>
 
 
 <!-- SCANNER -->
 <section id="scanner" class="scanner">
+
     <h1>Vegetable Recipe Scanner</h1>
+
     <p>Upload multiple vegetable photos and get separate recipes.</p>
 
     <div class="upload-box">
-        <input type="file" id="vegetableImage" accept="image/*" multiple>
+
+        <input type="file" id="vegetableImage"
+        accept="image/*" multiple>
 
         <p class="upload-note">
             Select as many photos as your device can handle.
         </p>
 
         <p id="photoCount">No photos selected</p>
+
         <div id="previewContainer" class="preview-grid"></div>
 
         <div class="upload-buttons">
+
             <button onclick="findRecipe()">Find Recipe</button>
-            <button class="cancel-btn" onclick="cancelPhotos()">Cancel Photos</button>
+
+            <button class="cancel-btn"
+            onclick="cancelPhotos()">Cancel Photos</button>
+
         </div>
+
     </div>
 
     <div id="recipeResult"></div>
+
 </section>
 
 
 <!-- POPULAR RECIPES -->
 <section id="popular" class="popular">
+
     <h1>Popular Recipes</h1>
+
     <p>Explore delicious vegetarian recipes.</p>
 
     <div class="recipe-grid">
@@ -252,11 +244,13 @@
     </div>
 
     <div id="popularResult"></div>
+
 </section>
 
 
 <!-- ABOUT -->
 <section id="about" class="about">
+
     <h1>About Smart Recipe</h1>
 
     <p>
@@ -266,6 +260,7 @@
     </p>
 
     <div class="features">
+
         <div>
             <h2>📷 Easy Upload</h2>
             <p>Upload multiple vegetable photos.</p>
@@ -280,35 +275,50 @@
             <h2>⏰ Save Time</h2>
             <p>Find simple cooking ideas.</p>
         </div>
+
     </div>
+
 </section>
 
 
 <!-- CONTACT -->
 <section id="contact" class="contact">
+
     <h1>Contact Us</h1>
+
     <p>Have any questions? Contact us.</p>
 
     <form id="contactForm">
+
         <input type="text" placeholder="Your Name" required>
+
         <input type="email" placeholder="Your Email" required>
+
         <textarea placeholder="Your Message" required></textarea>
+
         <button type="submit">Submit</button>
+
     </form>
 
     <p id="contactMessage"></p>
+
 </section>
 
 
 <!-- FOOTER -->
 <footer>
+
     <h2>🥗 Smart Recipe</h2>
+
     <p>Make Cooking Easy and Enjoyable!</p>
+
     <p>© 2026 Smart Recipe. All Rights Reserved.</p>
+
 </footer>
 
 </div>
 
 <script src="script.js"></script>
+
 </body>
 </html>
