@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,14 +13,22 @@
 <section id="loginPage" class="auth-page">
     <div class="auth-box">
         <h1>🥗 Smart Recipe</h1>
-        <p>Login to Continue</p>
+        <p>Cook Smart • Eat Healthy • Live Happy</p>
+
         <form id="loginForm">
-            <input type="email" id="loginEmail" placeholder="Enter Email" required>
-            <input type="password" id="loginPassword" placeholder="Enter Password" required>
+            <input type="email" id="loginEmail"
+                   placeholder="Enter Email" required>
+
+            <input type="password" id="loginPassword"
+                   placeholder="Enter Password" required>
+
             <button type="submit">Sign In</button>
         </form>
+
         <p>Don't have an account?
-            <a href="#" onclick="showPage('signupPage')">Create Account</a>
+            <a href="#" onclick="showPage('signupPage')">
+                Create Account
+            </a>
         </p>
     </div>
 </section>
@@ -27,17 +36,30 @@
 <!-- SIGNUP -->
 <section id="signupPage" class="auth-page hidden">
     <div class="auth-box">
-        <h1>Create Account</h1>
+        <h1>🥗 Create Account</h1>
         <p>Join Smart Recipe Today!</p>
+
         <form id="signupForm">
-            <input type="text" id="signupName" placeholder="Full Name" required>
-            <input type="email" id="signupEmail" placeholder="Email Address" required>
-            <input type="password" id="signupPassword" placeholder="Create Password" required minlength="6">
-            <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+            <input type="text" id="signupName"
+                   placeholder="Full Name" required>
+
+            <input type="email" id="signupEmail"
+                   placeholder="Email Address" required>
+
+            <input type="password" id="signupPassword"
+                   placeholder="Create Password"
+                   required minlength="6">
+
+            <input type="password" id="confirmPassword"
+                   placeholder="Confirm Password" required>
+
             <button type="submit">Sign Up</button>
         </form>
+
         <p>Already have an account?
-            <a href="#" onclick="showPage('loginPage')">Sign In</a>
+            <a href="#" onclick="showPage('loginPage')">
+                Sign In
+            </a>
         </p>
     </div>
 </section>
@@ -47,6 +69,7 @@
 
 <header>
     <div class="logo">🥗 Smart Recipe</div>
+
     <nav>
         <a href="#home">Home</a>
         <a href="#scanner">Find Recipe</a>
@@ -74,7 +97,8 @@
 
     <div class="upload-box">
 
-        <input type="file" id="vegetableImage" accept="image/*" multiple>
+        <input type="file" id="vegetableImage"
+               accept="image/*" multiple>
 
         <p class="upload-note">
             Select as many photos as your device can handle.
@@ -86,7 +110,9 @@
 
         <div class="upload-buttons">
             <button onclick="findRecipe()">Find Recipe</button>
-            <button class="cancel-btn" onclick="cancelPhotos()">Cancel Photos</button>
+            <button class="cancel-btn" onclick="cancelPhotos()">
+                Cancel Photos
+            </button>
         </div>
 
     </div>
@@ -157,6 +183,7 @@
 <!-- ABOUT -->
 <section id="about" class="about">
     <h1>About Smart Recipe</h1>
+
     <p>
         Smart Recipe is a vegetarian recipe suggestion website.
         Upload vegetable photos and explore suitable recipes.
@@ -168,10 +195,12 @@
             <h2>📷 Easy Upload</h2>
             <p>Upload multiple vegetable photos.</p>
         </div>
+
         <div>
             <h2>🍲 Recipe Ideas</h2>
             <p>Discover different vegetarian recipes.</p>
         </div>
+
         <div>
             <h2>⏰ Save Time</h2>
             <p>Find simple cooking ideas.</p>
@@ -194,6 +223,7 @@
     <p id="contactMessage"></p>
 </section>
 
+<!-- FOOTER -->
 <footer>
     <h2>🥗 Smart Recipe</h2>
     <p>Make Cooking Easy and Enjoyable!</p>
