@@ -1,443 +1,503 @@
-/* VEGETABLE RECIPES */
 
-const recipes = {
-    tomato: {
-        name: "Tomato Curry",
-        ingredients: "Tomato, Onion, Oil, Salt, Turmeric, Chilli Powder",
-        time: "20 Minutes",
-        steps: "Wash and chop tomatoes and onions. Heat oil in a pan. Add cumin, onion and spices. Add tomatoes and cook until soft. Serve hot with roti."
-    },
+const ADMIN_EMAIL = "admin@smartrecipe.com";
+const ADMIN_PASSWORD = "Admin123";
 
-    potato: {
-        name: "Potato Sabzi",
-        ingredients: "Potato, Oil, Salt, Turmeric, Chilli",
-        time: "25 Minutes",
-        steps: "Peel and cut potatoes. Heat oil, add cumin and spices. Add potatoes and cook until soft. Garnish with coriander."
-    },
+// PAGE CONTROL
+function showPage(page) {
+  document.querySelectorAll(
+    "#loginPage, #signupPage, #homePage, #adminPage"
+  ).forEach(p => p.classList.add("hidden"));
 
-    onion: {
-        name: "Onion Masala",
-        ingredients: "Onion, Tomato, Oil, Salt, Spices",
-        time: "15 Minutes",
-        steps: "Slice onions. Heat oil and cook onions until soft. Add tomatoes and spices. Cook well and serve."
-    },
-
-    carrot: {
-        name: "Carrot Sabzi",
-        ingredients: "Carrot, Oil, Salt, Cumin",
-        time: "20 Minutes",
-        steps: "Wash and chop carrots. Heat oil, add cumin and carrots. Add salt and cook until soft."
-    },
-
-    spinach: {
-        name: "Palak Sabzi",
-        ingredients: "Spinach, Garlic, Oil, Salt",
-        time: "20 Minutes",
-        steps: "Wash and chop spinach. Heat oil, add garlic and spinach. Add salt and cook until soft."
-    },
-
-    capsicum: {
-        name: "Capsicum Sabzi",
-        ingredients: "Capsicum, Onion, Oil, Salt, Spices",
-        time: "20 Minutes",
-        steps: "Cut capsicum and onion. Heat oil, add spices, onion and capsicum. Cook until soft."
-    },
-
-    cabbage: {
-        name: "Cabbage Sabzi",
-        ingredients: "Cabbage, Onion, Oil, Salt, Turmeric",
-        time: "20 Minutes",
-        steps: "Chop cabbage and onion. Heat oil, add spices and vegetables. Cook until soft."
-    },
-
-    cauliflower: {
-        name: "Cauliflower Sabzi",
-        ingredients: "Cauliflower, Potato, Oil, Salt, Spices",
-        time: "25 Minutes",
-        steps: "Cut cauliflower and potato. Heat oil, add spices and vegetables. Cover and cook until soft."
-    },
-
-    cucumber: {
-        name: "Cucumber Salad",
-        ingredients: "Cucumber, Lemon, Salt, Black Pepper",
-        time: "10 Minutes",
-        steps: "Wash and slice cucumber. Add lemon juice, salt and black pepper. Mix and serve fresh."
-    },
-
-    peas: {
-        name: "Green Peas Masala",
-        ingredients: "Green Peas, Onion, Tomato, Oil, Spices",
-        time: "20 Minutes",
-        steps: "Heat oil and cook onion and tomato. Add peas and spices. Add a little water and cook until peas are soft."
-    },
-
-    brinjal: {
-        name: "Brinjal Sabzi",
-        ingredients: "Brinjal, Onion, Oil, Salt, Spices",
-        time: "25 Minutes",
-        steps: "Wash and cut brinjal. Heat oil, add onion and spices. Add brinjal and cook until soft."
-    },
-
-    broccoli: {
-        name: "Broccoli Sabzi",
-        ingredients: "Broccoli, Garlic, Oil, Salt, Pepper",
-        time: "15 Minutes",
-        steps: "Wash and cut broccoli. Heat oil, add garlic and broccoli. Add salt and pepper and cook until tender."
-    }
-};
-
-/* PAGE CHANGE */
-
-function showPage(pageId) {
-    document.getElementById("loginPage").classList.add("hidden");
-    document.getElementById("signupPage").classList.add("hidden");
-    document.getElementById("mainWebsite").classList.add("hidden");
-
-    document.getElementById(pageId).classList.remove("hidden");
+  document.getElementById(page).classList.remove("hidden");
 }
 
-/* SIGN UP */
+// DEFAULT RECIPES
+const defaultRecipes = [
+  {
+    id: 1,
+    name: "Paneer Butter Masala",
+    category: "Lunch",
+    time: "30 min",
+    image: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600",
+    ingredients: ["Paneer", "Tomato", "Onion", "Butter", "Cream"],
+    steps: ["Chop onion and tomato.", "Prepare tomato gravy.", "Add butter and spices.", "Add paneer and cook for 10 minutes."]
+  },
+  {
+    id: 2,
+    name: "Veg Biryani",
+    category: "Lunch",
+    time: "40 min",
+    image: "https://images.unsplash.com/photo-1563379091339-03246963d96c?w=600",
+    ingredients: ["Rice", "Carrot", "Peas", "Beans", "Biryani Masala"],
+    steps: ["Wash the rice.", "Cook vegetables with spices.", "Add rice and water.", "Cook until ready."]
+  },
+  {
+    id: 3,
+    name: "Masala Dosa",
+    category: "Breakfast",
+    time: "25 min",
+    image: "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=600",
+    ingredients: ["Dosa Batter", "Potato", "Onion", "Spices"],
+    steps: ["Prepare potato masala.", "Heat a pan.", "Spread dosa batter.", "Add masala and serve."]
+  },
+  {
+    id: 4,
+    name: "Pav Bhaji",
+    category: "Snacks",
+    time: "35 min",
+    image: "https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=600",
+    ingredients: ["Potato", "Cauliflower", "Peas", "Tomato", "Butter"],
+    steps: ["Boil vegetables.", "Mash vegetables.", "Add masala.", "Cook and serve with pav."]
+  },
+  {
+    id: 5,
+    name: "Mix Veg Curry",
+    category: "Dinner",
+    time: "30 min",
+    image: "https://images.unsplash.com/photo-1547592180-85f173990554?w=600",
+    ingredients: ["Carrot", "Beans", "Peas", "Tomato", "Onion"],
+    steps: ["Cut vegetables.", "Prepare gravy.", "Add vegetables.", "Cook until soft."]
+  }
+];
 
-document.getElementById("signupForm").addEventListener("submit", function(e) {
-    e.preventDefault();
+let recipes = JSON.parse(localStorage.getItem("recipes"));
 
-    const name = document.getElementById("signupName").value;
-    const email = document.getElementById("signupEmail").value;
-    const password = document.getElementById("signupPassword").value;
-    const confirm = document.getElementById("confirmPassword").value;
-
-    if (password !== confirm) {
-        alert("Passwords do not match!");
-        return;
-    }
-
-    const user = { name, email, password };
-
-    localStorage.setItem("smartRecipeUser", JSON.stringify(user));
-
-    alert("Account Created Successfully!");
-
-    this.reset();
-    showPage("loginPage");
-});
-
-/* SIGN IN */
-
-document.getElementById("loginForm").addEventListener("submit", function(e) {
-    e.preventDefault();
-
-    const email = document.getElementById("loginEmail").value;
-    const password = document.getElementById("loginPassword").value;
-
-    const user = JSON.parse(localStorage.getItem("smartRecipeUser"));
-
-    if (user && user.email === email && user.password === password) {
-        alert("Login Successful! Welcome " + user.name);
-
-        showPage("mainWebsite");
-        this.reset();
-    } else {
-        alert("Invalid Email or Password. Please Sign Up first.");
-    }
-});
-
-/* LOGOUT */
-
-function logout() {
-    showPage("loginPage");
-    alert("You have logged out successfully!");
+if (!Array.isArray(recipes)) {
+  recipes = defaultRecipes;
+  saveRecipes();
 }
 
-/* MULTIPLE PHOTO UPLOAD */
+let favorites = JSON.parse(
+  localStorage.getItem("favorites") || "[]"
+);
 
-const imageInput = document.getElementById("vegetableImage");
-const previewContainer = document.getElementById("previewContainer");
-const photoCount = document.getElementById("photoCount");
+let currentCategory = "All";
+let currentUser = null;
 
-let uploadedPhotos = [];
-let photoURLs = [];
+// SAVE RECIPES
+function saveRecipes() {
+  localStorage.setItem("recipes", JSON.stringify(recipes));
+}
 
-imageInput.addEventListener("change", function() {
+// CREATE ACCOUNT
+document.getElementById("signupForm")
+.addEventListener("submit", function(e) {
+  e.preventDefault();
 
-    const newFiles = Array.from(this.files);
+  const name = signupName.value.trim();
+  const email = signupEmail.value.trim().toLowerCase();
+  const password = signupPassword.value;
 
-    const validFiles = newFiles.filter(file =>
-        file.type.startsWith("image/")
+  let users = JSON.parse(
+    localStorage.getItem("users") || "[]"
+  );
+
+  if (email === ADMIN_EMAIL) {
+    alert("This email is reserved for admin.");
+    return;
+  }
+
+  if (users.some(u => u.email === email)) {
+    alert("Email already registered!");
+    return;
+  }
+
+  users.push({name, email, password});
+
+  localStorage.setItem("users", JSON.stringify(users));
+
+  alert("Account Created Successfully!");
+
+  this.reset();
+  showPage("loginPage");
+});
+
+// LOGIN
+document.getElementById("loginForm")
+.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const email = loginEmail.value.trim().toLowerCase();
+  const password = loginPassword.value;
+
+  // ADMIN LOGIN
+  if (email === ADMIN_EMAIL &&
+      password === ADMIN_PASSWORD) {
+
+    currentUser = {
+      name: "Admin",
+      email: email,
+      role: "admin"
+    };
+
+    sessionStorage.setItem(
+      "currentUser",
+      JSON.stringify(currentUser)
     );
 
-    if (validFiles.length !== newFiles.length) {
-        alert("Only image files are allowed!");
-    }
+    openAdmin();
+    return;
+  }
 
-    if (validFiles.length === 0) return;
+  // USER LOGIN
+  const users = JSON.parse(
+    localStorage.getItem("users") || "[]"
+  );
 
-    uploadedPhotos = uploadedPhotos.concat(validFiles);
+  const user = users.find(
+    u => u.email === email && u.password === password
+  );
 
-    // Clear current file input so the same photo
-    // can also be selected again if required.
-    this.value = "";
+  if (!user) {
+    alert("Invalid Email or Password!");
+    return;
+  }
 
-    renderPreviews();
+  currentUser = {
+    name: user.name,
+    email: user.email,
+    role: "user"
+  };
 
-    document.getElementById("recipeResult").innerHTML = "";
+  sessionStorage.setItem(
+    "currentUser",
+    JSON.stringify(currentUser)
+  );
+
+  showHome();
 });
 
-/* SHOW PHOTO PREVIEWS */
+// HOME PAGE
+function showHome() {
+  if (!currentUser) return;
 
-function renderPreviews() {
+  showPage("homePage");
 
-    previewContainer.innerHTML = "";
+  document.getElementById("welcome").textContent =
+    "Welcome, " + currentUser.name;
 
-    photoURLs.forEach(url => URL.revokeObjectURL(url));
-    photoURLs = [];
+  document.getElementById("adminButton")
+    .classList.toggle(
+      "hidden",
+      currentUser.role !== "admin"
+    );
 
-    photoCount.innerText =
-        uploadedPhotos.length + " photos selected";
-
-    uploadedPhotos.forEach((file, index) => {
-
-        const url = URL.createObjectURL(file);
-        photoURLs.push(url);
-
-        const item = document.createElement("div");
-        item.className = "preview-item";
-
-        const img = document.createElement("img");
-        img.src = url;
-        img.alt = "Uploaded vegetable";
-
-        const name = document.createElement("p");
-        name.textContent = file.name;
-
-        const label = document.createElement("p");
-        label.textContent = "Select Vegetable:";
-
-        const select = document.createElement("select");
-        select.className = "vegetable-select";
-        select.dataset.index = index;
-
-        const defaultOption = document.createElement("option");
-        defaultOption.value = "";
-        defaultOption.textContent = "Choose Vegetable";
-        select.appendChild(defaultOption);
-
-        Object.keys(recipes).forEach(key => {
-            const option = document.createElement("option");
-            option.value = key;
-            option.textContent = recipes[key].name;
-            select.appendChild(option);
-        });
-
-        // Try to guess the vegetable from its filename.
-        const fileName = file.name.toLowerCase();
-
-        for (let key of Object.keys(recipes)) {
-            if (fileName.includes(key)) {
-                select.value = key;
-                break;
-            }
-        }
-
-        item.appendChild(img);
-        item.appendChild(name);
-        item.appendChild(label);
-        item.appendChild(select);
-
-        previewContainer.appendChild(item);
-    });
+  renderRecipes();
 }
 
-/* CANCEL ALL PHOTOS */
+// ADMIN ACCESS
+function openAdmin() {
+  if (!currentUser || currentUser.role !== "admin") {
+    alert("Admin access only!");
+    return;
+  }
 
-function cancelPhotos() {
-
-    if (uploadedPhotos.length === 0) {
-        alert("No photos to cancel!");
-        return;
-    }
-
-    uploadedPhotos = [];
-
-    photoURLs.forEach(url => URL.revokeObjectURL(url));
-    photoURLs = [];
-
-    imageInput.value = "";
-    previewContainer.innerHTML = "";
-    document.getElementById("recipeResult").innerHTML = "";
-
-    photoCount.innerText = "No photos selected";
-
-    alert("All uploaded photos cancelled!");
+  showPage("adminPage");
+  renderAdminRecipes();
 }
 
-/* FIND RECIPES */
-
-function findRecipe() {
-
-    if (uploadedPhotos.length === 0) {
-        alert("Please upload vegetable photos first!");
-        return;
-    }
-
-    const selects = document.querySelectorAll(".vegetable-select");
-
-    const result = document.getElementById("recipeResult");
-
-    const missing = Array.from(selects).some(select => !select.value);
-
-    if (missing) {
-        alert("Please select a vegetable for every uploaded photo!");
-        return;
-    }
-
-    result.innerHTML = "<h2 class='recipe-heading'>Your Vegetable Recipes</h2>";
-
-    uploadedPhotos.forEach((file, index) => {
-
-        const select = document.querySelector(
-            `.vegetable-select[data-index="${index}"]`
-        );
-
-        const vegetable = select.value;
-        const recipe = recipes[vegetable];
-
-        const url = photoURLs[index];
-
-        const card = document.createElement("div");
-        card.className = "result-card";
-
-        const heading = document.createElement("h2");
-        heading.textContent = recipe.name;
-
-        const img = document.createElement("img");
-        img.src = url;
-        img.className = "recipe-photo";
-        img.alt = recipe.name;
-
-        const fileText = document.createElement("p");
-        fileText.textContent = "Uploaded Photo: " + file.name;
-
-        const ingredients = document.createElement("p");
-        ingredients.textContent = "Ingredients: " + recipe.ingredients;
-
-        const time = document.createElement("p");
-        time.textContent = "Cooking Time: " + recipe.time;
-
-        const viewButton = document.createElement("button");
-        viewButton.className = "view-btn";
-        viewButton.textContent = "View Recipe";
-
-        const details = document.createElement("div");
-        details.className = "recipe-details hidden";
-
-        const preparation = document.createElement("p");
-        preparation.textContent = "Preparation: " + recipe.steps;
-
-        details.appendChild(preparation);
-
-        viewButton.addEventListener("click", function() {
-
-            details.classList.toggle("hidden");
-
-            viewButton.textContent =
-                details.classList.contains("hidden")
-                ? "View Recipe"
-                : "Hide Recipe";
-        });
-
-        card.appendChild(heading);
-        card.appendChild(img);
-        card.appendChild(fileText);
-        card.appendChild(ingredients);
-        card.appendChild(time);
-        card.appendChild(viewButton);
-        card.appendChild(details);
-
-        result.appendChild(card);
-
-    });
-
-    result.scrollIntoView({ behavior: "smooth" });
+// LOGOUT
+function logout() {
+  currentUser = null;
+  sessionStorage.removeItem("currentUser");
+  showPage("loginPage");
 }
 
-/* POPULAR RECIPES */
+// THEME CHANGE
+function changeTheme(theme) {
+  document.body.className =
+    theme === "purple" ? "" : theme;
 
-const popularRecipes = {
-
-    salad: [
-        "Vegetable Salad",
-        "Cucumber, Tomato, Carrot, Lemon",
-        "Cut all vegetables, mix with lemon juice and salt."
-    ],
-
-    soup: [
-        "Vegetable Soup",
-        "Carrot, Tomato, Onion, Water, Salt",
-        "Boil vegetables, add seasoning and cook until soft."
-    ],
-
-    bowl: [
-        "Healthy Bowl",
-        "Mixed Vegetables, Rice, Lemon",
-        "Cook vegetables and serve with rice."
-    ],
-
-    pasta: [
-        "Vegetable Pasta",
-        "Pasta, Tomato, Onion, Capsicum",
-        "Boil pasta, prepare vegetable sauce and mix."
-    ],
-
-    potato: [
-        "Potato Sabzi",
-        "Potato, Oil, Salt, Turmeric",
-        "Cook potatoes with spices until soft."
-    ],
-
-    fresh: [
-        "Fresh Salad",
-        "Cucumber, Tomato, Carrot, Lemon",
-        "Chop vegetables and mix with lemon and salt."
-    ],
-
-    carrot: [
-        "Carrot Sabzi",
-        "Carrot, Cumin, Oil, Salt",
-        "Cook carrots with cumin and spices."
-    ],
-
-    spinach: [
-        "Palak Sabzi",
-        "Spinach, Garlic, Oil, Salt",
-        "Cook spinach with garlic and salt."
-    ]
-
-};
-
-function showPopularRecipe(type) {
-
-    const recipe = popularRecipes[type];
-
-    document.getElementById("popularResult").innerHTML = `
-        <div class="result-card">
-            <h2>${recipe[0]}</h2>
-            <p><b>Ingredients:</b> ${recipe[1]}</p>
-            <p><b>Preparation:</b> ${recipe[2]}</p>
-        </div>
-    `;
-
-    document.getElementById("popularResult")
-        .scrollIntoView({ behavior: "smooth" });
+  localStorage.setItem("theme", theme);
 }
 
-/* CONTACT */
+// CATEGORY FILTER
+function filterCategory(category, button) {
+  currentCategory = category;
 
-document.getElementById("contactForm").addEventListener("submit", function(e) {
+  document.querySelectorAll(".categories button")
+    .forEach(btn => btn.classList.remove("active"));
 
-    e.preventDefault();
+  button.classList.add("active");
 
-    document.getElementById("contactMessage").innerText =
-        "Thank you! Your message has been submitted successfully.";
+  renderRecipes();
+}
 
-    this.reset();
+// RENDER RECIPES
+function renderRecipes() {
+  const grid = document.getElementById("recipeGrid");
+  const search = document.getElementById("searchInput")
+    .value.toLowerCase();
+
+  const filtered = recipes.filter(recipe => {
+    const matchesSearch =
+      recipe.name.toLowerCase().includes(search);
+
+    const matchesCategory =
+      currentCategory === "All" ||
+      (currentCategory === "Favorites"
+        ? favorites.includes(recipe.id)
+        : recipe.category === currentCategory);
+
+    return matchesSearch && matchesCategory;
+  });
+
+  grid.innerHTML = "";
+
+  if (filtered.length === 0) {
+    grid.textContent = "No Recipes Found!";
+    return;
+  }
+
+  filtered.forEach(recipe => {
+    const card = document.createElement("div");
+    card.className = "recipe-card";
+
+    const img = document.createElement("img");
+    img.src = recipe.image ||
+      "https://placehold.co/600x400?text=Veg+Recipe";
+    img.alt = recipe.name;
+    img.onerror = () => {
+      img.src = "https://placehold.co/600x400?text=Recipe";
+    };
+
+    const info = document.createElement("div");
+    info.className = "recipe-info";
+
+    const title = document.createElement("h3");
+    title.textContent = recipe.name;
+
+    const details = document.createElement("p");
+    details.textContent =
+      recipe.category + " | " + recipe.time;
+
+    const actions = document.createElement("div");
+    actions.className = "recipe-actions";
+
+    const view = document.createElement("button");
+    view.textContent = "View Recipe";
+    view.onclick = () => openRecipe(recipe.id);
+
+    const fav = document.createElement("button");
+    fav.className = "fav";
+    fav.textContent =
+      favorites.includes(recipe.id) ? "❤️" : "♡";
+    fav.onclick = () => toggleFavorite(recipe.id);
+
+    actions.append(view, fav);
+    info.append(title, details, actions);
+    card.append(img, info);
+
+    grid.appendChild(card);
+  });
+}
+
+// FAVORITES
+function toggleFavorite(id) {
+  if (favorites.includes(id)) {
+    favorites = favorites.filter(x => x !== id);
+  } else {
+    favorites.push(id);
+  }
+
+  localStorage.setItem(
+    "favorites",
+    JSON.stringify(favorites)
+  );
+
+  renderRecipes();
+}
+
+// RECIPE DETAILS
+function openRecipe(id) {
+  const recipe = recipes.find(r => r.id === id);
+  if (!recipe) return;
+
+  const box = document.getElementById("modalDetails");
+  box.innerHTML = "";
+
+  const title = document.createElement("h2");
+  title.textContent = recipe.name;
+
+  const img = document.createElement("img");
+  img.src = recipe.image ||
+    "https://placehold.co/600x400?text=Recipe";
+  img.onerror = () => {
+    img.src = "https://placehold.co/600x400?text=Recipe";
+  };
+
+  const time = document.createElement("p");
+  time.textContent = "Cooking Time: " + recipe.time;
+
+  const h1 = document.createElement("h3");
+  h1.textContent = "Ingredients";
+
+  const ul = document.createElement("ul");
+
+  recipe.ingredients.forEach(item => {
+    const li = document.createElement("li");
+    li.textContent = item;
+    ul.appendChild(li);
+  });
+
+  const h2 = document.createElement("h3");
+  h2.textContent = "Cooking Instructions";
+
+  const ol = document.createElement("ol");
+
+  recipe.steps.forEach(item => {
+    const li = document.createElement("li");
+    li.textContent = item;
+    ol.appendChild(li);
+  });
+
+  box.append(title, img, time, h1, ul, h2, ol);
+
+  document.getElementById("recipeModal")
+    .classList.remove("hidden");
+}
+
+function closeModal() {
+  document.getElementById("recipeModal")
+    .classList.add("hidden");
+}
+
+// ADMIN: ADD NEW RECIPE
+document.getElementById("recipeForm")
+.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  if (!currentUser || currentUser.role !== "admin") {
+    alert("Admin access only!");
+    return;
+  }
+
+  const name = recipeName.value.trim();
+  const category = recipeCategory.value;
+  const time = recipeTime.value.trim();
+  const image = recipeImage.value.trim();
+
+  const ingredients = recipeIngredients.value
+    .split(",")
+    .map(x => x.trim())
+    .filter(Boolean);
+
+  const steps = recipeSteps.value
+    .split("\n")
+    .map(x => x.trim())
+    .filter(Boolean);
+
+  if (!name || !category || !time ||
+      ingredients.length === 0 || steps.length === 0) {
+    alert("Please fill all required fields!");
+    return;
+  }
+
+  recipes.push({
+    id: Date.now(),
+    name,
+    category,
+    time,
+    image: image || "https://placehold.co/600x400?text=Recipe",
+    ingredients,
+    steps
+  });
+
+  saveRecipes();
+
+  alert("New Recipe Added Successfully!");
+
+  this.reset();
+  renderAdminRecipes();
 });
+
+// ADMIN: SHOW RECIPE LIST
+function renderAdminRecipes() {
+  const list = document.getElementById("adminRecipeList");
+  list.innerHTML = "";
+
+  if (recipes.length === 0) {
+    list.textContent = "No Recipes Available";
+    return;
+  }
+
+  recipes.forEach(recipe => {
+    const item = document.createElement("div");
+    item.className = "admin-item";
+
+    const title = document.createElement("h3");
+    title.textContent = recipe.name;
+
+    const category = document.createElement("p");
+    category.textContent = recipe.category;
+
+    const time = document.createElement("p");
+    time.textContent = recipe.time;
+
+    const del = document.createElement("button");
+    del.className = "delete-btn";
+    del.textContent = "Delete Recipe";
+
+    del.onclick = () => deleteRecipe(recipe.id);
+
+    item.append(title, category, time, del);
+    list.appendChild(item);
+  });
+}
+
+// ADMIN: DELETE RECIPE
+function deleteRecipe(id) {
+  if (!currentUser || currentUser.role !== "admin") {
+    alert("Admin access only!");
+    return;
+  }
+
+  if (!confirm("Are you sure you want to delete this recipe?")) {
+    return;
+  }
+
+  recipes = recipes.filter(r => r.id !== id);
+  favorites = favorites.filter(x => x !== id);
+
+  saveRecipes();
+
+  localStorage.setItem(
+    "favorites",
+    JSON.stringify(favorites)
+  );
+
+  renderAdminRecipes();
+  renderRecipes();
+
+  alert("Recipe Deleted Successfully!");
+}
+
+// CLOSE MODAL ON BACKGROUND CLICK
+document.getElementById("recipeModal")
+.addEventListener("click", function(e) {
+  if (e.target === this) closeModal();
+});
+
+// RESTORE SESSION
+const savedUser = sessionStorage.getItem("currentUser");
+
+if (savedUser) {
+  try {
+    currentUser = JSON.parse(savedUser);
+
+    if (currentUser.role === "admin") {
+      openAdmin();
+    } else if (currentUser.role === "user") {
+      showHome();
+    } else {
+      logout();
+    }
+  } catch {
+    logout();
+  }
+} else {
+  showPage("loginPage");
+}
+
+// RESTORE THEME
+changeTheme(localStorage.getItem("theme") || "purple");
